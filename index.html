@@ -132,4 +132,52 @@ async function renderReviews(){let rs=read('shariatpur_reviews');if(db){const {d
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 setStars(5);
 if(!supabaseReady) console.info('Supabase is not configured yet. Follow README and set project URL + anon key.');
-</script></body></html>
+</script><section id="driver-register">
+
+<h2>🚗 ড্রাইভার নিবন্ধন</h2>
+
+<p>বিনামূল্যে আবেদন করুন। অনুমোদনের পর ৩০০ টাকা ভর্তি ফি দিতে হবে।</p>
+
+<form id="driverForm">
+
+<input id="driverName" placeholder="আপনার পূর্ণ নাম" required>
+
+<br><br>
+
+<input id="driverPhone" placeholder="মোবাইল নম্বর" required>
+
+<br><br>
+
+<select id="driverVehicle" required>
+
+<option value="">গাড়ির ধরন নির্বাচন করুন</option>
+
+<option>প্রাইভেট কার</option>
+
+<option>পিকআপ</option>
+
+<option>সিএনজি</option>
+
+<option>মোটরসাইকেল</option>
+
+<option>মাইক্রোবাস</option>
+
+</select>
+
+<br><br>
+
+<input id="driverNumber" placeholder="গাড়ির নম্বর" required>
+
+<br><br>
+
+<input id="driverArea" placeholder="কোন এলাকায় সেবা দেবেন?" required>
+
+<br><br>
+
+<button type="submit">আবেদন জমা দিন</button>
+
+</form>
+
+<p id="driverMessage"></p>
+
+</section></body></html>
