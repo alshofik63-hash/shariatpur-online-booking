@@ -3,20 +3,24 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>শরীয়তপুর অনলাইন বুকিং</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>শরীয়তপুর অনলাইন বুকিং সেবা</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f1f5f4;color:#222}
 header{background:#075e54;color:white;padding:22px 12px;text-align:center}
-main{max-width:600px;margin:20px auto;padding:15px}
-.card{background:white;padding:20px;border-radius:12px;margin-bottom:15px;box-shadow:0 2px 9px #ddd}
+main{max-width:850px;margin:20px auto;padding:12px}
+.card{background:white;padding:18px;border-radius:12px;margin-bottom:16px;box-shadow:0 2px 9px #ddd}
 h2{color:#075e54}
-input,select,textarea,button{width:100%;padding:13px;margin:7px 0;border:1px solid #ccc;border-radius:7px;font-size:16px}
-button{background:#075e54;color:white;border:0;font-weight:bold}
-.admin{background:#333}
+input,select,textarea,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:7px;font-size:16px}
+button{background:#075e54;color:white;border:0;font-weight:bold;cursor:pointer}
+button.danger{background:#b42318}
+button.dark{background:#333}
 .hidden{display:none}
-.notice{color:#075e54;font-weight:bold}
+.notice{font-weight:bold;color:#075e54}
+.booking{border:1px solid #ddd;border-radius:8px;padding:12px;margin:12px 0}
+.booking p{margin:7px 0;overflow-wrap:anywhere}
+.small{font-size:13px;color:#555}
 </style>
 </head>
 <body>
@@ -24,6 +28,7 @@ button{background:#075e54;color:white;border:0;font-weight:bold}
 <h2 style="color:white">শরীয়তপুর অনলাইন বুকিং সেবা</h2>
 <p>সহজে অনলাইনে বুকিং করুন</p>
 </header>
+
 <main>
 <section class="card">
 <h2>নতুন বুকিং</h2>
@@ -49,78 +54,198 @@ button{background:#075e54;color:white;border:0;font-weight:bold}
 <section class="card">
 <h2>যোগাযোগ</h2>
 <p>WhatsApp: 01782962744</p>
-<button onclick="location.href='https://wa.me/8801782962744'">WhatsApp-এ যোগাযোগ</button>
+<button type="button" onclick="location.href='https://wa.me/8801782962744'">WhatsApp-এ যোগাযোগ</button>
 </section>
 
 <section class="card">
 <h2>অ্যাডমিন লগইন</h2>
 <input id="email" type="email" placeholder="অ্যাডমিন ইমেইল">
 <input id="password" type="password" placeholder="পাসওয়ার্ড">
-<button class="admin" onclick="adminLogin()">লগইন</button>
+<button type="button" class="dark" id="loginBtn">অ্যাডমিন লগইন</button>
 <p id="loginMessage"></p>
 </section>
 
 <section id="dashboard" class="card hidden">
 <h2>অ্যাডমিন ড্যাশবোর্ড</h2>
-<p>অ্যাডমিন লগইন সফল হয়েছে।</p>
-<button onclick="adminLogout()">লগআউট</button>
+<button type="button" id="refreshBtn">বুকিং রিফ্রেশ করুন</button>
+<button type="button" class="dark" id="logoutBtn">লগআউট</button>
+<p id="adminMessage" class="notice"></p>
+<div id="bookingList"></div>
 </section>
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL="https://gnyindizcexkuuralnby.supabase.co";
-const SUPABASE_KEY="এখানে আপনার Supabase Publishable Key বসান";
+const SUPABASE_KEY="sb_publishable_dpwDISoGYwfFEyADJ6dqYw_BHrtY7tV";
 const ADMIN_UID="96b3cc24-6783-4be5-bacd-c2be11054369";
 
-const script=document.createElement("script");
-script.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
-script.onload=()=>{
- window.db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-};
-document.head.appendChild(script);
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
 
-document.getElementById("bookingForm").addEventListener("submit",async e=>{
- e.preventDefault();
- if(!window.db){alert("সংযোগ হচ্ছে, একটু পরে চেষ্টা করুন");return;}
- const booking={
-  name:document.getElementById("name").value,
-  phone:document.getElementById("phone").value,
-  from_location:document.getElementById("from").value,
-  to_location:document.getElementById("to").value,
-  booking_date:document.getElementById("date").value,
-  vehicle:document.getElementById("vehicle").value,
-  details:document.getElementById("details").value
- };
- const {error}=await db.from("bookings").insert([booking]);
- if(error){
-  document.getElementById("message").textContent="বুকিং হয়নি: "+error.message;
- }else{
-  document.getElementById("message").textContent="বুকিং সফলভাবে পাঠানো হয়েছে!";
+function showMessage(id,message){
+  $(id).textContent=message;
+}
+
+$("bookingForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+
+  const booking={
+    name:$("name").value.trim(),
+    phone:$("phone").value.trim(),
+    from_location:$("from").value.trim(),
+    to_location:$("to").value.trim(),
+    booking_date:$("date").value,
+    vehicle:$("vehicle").value,
+    details:$("details").value.trim()
+  };
+
+  showMessage("message","বুকিং পাঠানো হচ্ছে...");
+
+  const {error}=await db.from("bookings").insert([booking]);
+
+  if(error){
+    showMessage("message","বুকিং হয়নি: "+error.message);
+    return;
+  }
+
+  showMessage("message","আপনার বুকিং সফলভাবে পাঠানো হয়েছে।");
   e.target.reset();
- }
 });
 
+$("loginBtn").addEventListener("click",adminLogin);
+
 async function adminLogin(){
- if(!window.db){document.getElementById("loginMessage").textContent="সংযোগ হচ্ছে, একটু পরে চেষ্টা করুন";return;}
- const email=document.getElementById("email").value;
- const password=document.getElementById("password").value;
- const {data,error}=await db.auth.signInWithPassword({email,password});
- if(error){
-  document.getElementById("loginMessage").textContent="লগইন হয়নি: "+error.message;
-  return;
- }
- if(data.user.id!==ADMIN_UID){
+  const email=$("email").value.trim();
+  const password=$("password").value;
+
+  if(!email||!password){
+    showMessage("loginMessage","ইমেইল ও পাসওয়ার্ড দিন।");
+    return;
+  }
+
+  showMessage("loginMessage","লগইন হচ্ছে...");
+
+  const {data,error}=await db.auth.signInWithPassword({email,password});
+
+  if(error){
+    showMessage("loginMessage","লগইন হয়নি: "+error.message);
+    return;
+  }
+
+  if(data.user.id!==ADMIN_UID){
+    await db.auth.signOut();
+    showMessage("loginMessage","এই অ্যাকাউন্ট অ্যাডমিন নয়।");
+    return;
+  }
+
+  $("password").value="";
+  $("dashboard").classList.remove("hidden");
+  showMessage("loginMessage","অ্যাডমিন লগইন সফল হয়েছে।");
+  await loadBookings();
+}
+
+async function loadBookings(){
+  showMessage("adminMessage","বুকিং লোড হচ্ছে...");
+  $("bookingList").replaceChildren();
+
+  const {data,error}=await db
+    .from("bookings")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    showMessage("adminMessage","বুকিং লোড হয়নি: "+error.message);
+    return;
+  }
+
+  showMessage("adminMessage","মোট বুকিং: "+data.length);
+
+  if(data.length===0){
+    $("bookingList").textContent="এখনো কোনো বুকিং নেই।";
+    return;
+  }
+
+  data.forEach(item=>{
+    const card=document.createElement("div");
+    card.className="booking";
+
+    function addLine(label,value){
+      const p=document.createElement("p");
+      p.textContent=label+": "+(value??"");
+      card.appendChild(p);
+    }
+
+    addLine("নাম",item.name);
+    addLine("মোবাইল",item.phone);
+    addLine("যাত্রা শুরু",item.from_location);
+    addLine("গন্তব্য",item.to_location);
+    addLine("তারিখ",item.booking_date);
+    addLine("যানবাহন",item.vehicle);
+    addLine("বিস্তারিত",item.details);
+    addLine("বর্তমান স্ট্যাটাস",item.status||"Pending");
+
+    const status=document.createElement("select");
+    ["Pending","Confirmed","Completed","Cancelled"].forEach(value=>{
+      const option=document.createElement("option");
+      option.value=value;
+      option.textContent=value;
+      if((item.status||"Pending")===value) option.selected=true;
+      status.appendChild(option);
+    });
+
+    const update=document.createElement("button");
+    update.textContent="স্ট্যাটাস পরিবর্তন করুন";
+    update.addEventListener("click",async()=>{
+      const {error}=await db.from("bookings")
+        .update({status:status.value}).eq("id",item.id);
+
+      if(error){
+        alert("পরিবর্তন হয়নি: "+error.message);
+      }else{
+        alert("স্ট্যাটাস পরিবর্তন হয়েছে।");
+        loadBookings();
+      }
+    });
+
+    const del=document.createElement("button");
+    del.textContent="বুকিং ডিলিট করুন";
+    del.className="danger";
+    del.addEventListener("click",async()=>{
+      if(!confirm("এই বুকিংটি ডিলিট করতে চান?"))return;
+
+      const {error}=await db.from("bookings")
+        .delete().eq("id",item.id);
+
+      if(error){
+        alert("ডিলিট হয়নি: "+error.message);
+      }else{
+        alert("বুকিং ডিলিট হয়েছে।");
+        loadBookings();
+      }
+    });
+
+    card.appendChild(status);
+    card.appendChild(update);
+    card.appendChild(del);
+    $("bookingList").appendChild(card);
+  });
+}
+
+$("refreshBtn").addEventListener("click",loadBookings);
+
+$("logoutBtn").addEventListener("click",async()=>{
   await db.auth.signOut();
-  document.getElementById("loginMessage").textContent="এই অ্যাকাউন্ট অ্যাডমিন নয়";
-  return;
- }
- document.getElementById("loginMessage").textContent="";
- document.getElementById("dashboard").classList.remove("hidden");
-}
-async function adminLogout(){
- await db.auth.signOut();
- document.getElementById("dashboard").classList.add("hidden");
-}
+  $("dashboard").classList.add("hidden");
+  showMessage("loginMessage","আপনি লগআউট করেছেন।");
+});
+
+db.auth.getSession().then(async({data})=>{
+  if(data.session?.user?.id===ADMIN_UID){
+    $("dashboard").classList.remove("hidden");
+    await loadBookings();
+  }
+});
 </script>
 </body>
 </html>
