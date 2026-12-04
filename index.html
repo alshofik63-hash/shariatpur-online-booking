@@ -48,7 +48,7 @@ label{display:block;font-size:13px;font-weight:700;margin:11px 0 5px}input,texta
 <div class="row"><div><label>যাত্রার তারিখ</label><input id="date" type="date"></div><div><label>সময়</label><input id="time" type="time"></div></div>
 <label>যাত্রী/মালামালের তথ্য</label><textarea id="details" placeholder="যাত্রী সংখ্যা, লাগেজ বা বিশেষ নির্দেশনা"></textarea>
 <label>ভাড়ার প্রস্তাব (ঐচ্ছিক, টাকা)</label><input id="fare" type="number" min="0" placeholder="যদি জানা থাকে">
-<button class="primary" onclick="sendBooking()">WhatsApp-এ বুকিং পাঠান</button><p class="hint">WhatsApp খুললে তথ্য যাচাই করে Send চাপুন। WhatsApp পাঠানো হলে বুকিংটি এই ডিভাইসেও হিস্টোরিতে সেভ হবে।</p>
+<button class="primary" onclick="sendBooking()">WhatsApp-এ বুকিং পাঠান</button><p class="hint">বুকিং সেভ হওয়ার পর WhatsApp খুলবে। তথ্য যাচাই করে Send চাপুন। WhatsApp-এর Send হয়েছে কি না ওয়েবসাইট সরাসরি যাচাই করতে পারে না।</p>
 </div></section>
 <section id="history" class="view"><button class="back" onclick="showView('home')">← ফিরে যান</button><h2>আমার বুকিং হিস্টোরি</h2><div id="historyList"></div><p class="hint">এই ব্রাউজার/ডিভাইসে সংরক্ষিত বুকিং এখানে দেখা যাবে।</p></section>
 <section id="location" class="view"><button class="back" onclick="showView('home')">← ফিরে যান</button><h2>লোকেশন নির্বাচন</h2><div class="formcard"><p>স্থান বা ঠিকানা লিখে Google Maps-এ খুঁজুন।</p><label>স্থান বা ঠিকানা</label><input id="mapquery" placeholder="যেমন: শরীয়তপুর সদর"><button class="primary" onclick="mapSearch()">Google Maps-এ খুঁজুন</button></div></section>
@@ -82,17 +82,21 @@ async function sendBooking(){
  const phone=$('phone').value.trim();if(!/^01[3-9]\d{8}$/.test(phone)){alert('সঠিক বাংলাদেশি মোবাইল নম্বর লিখুন');$('phone').focus();return;}
  const val=id=>$(id).value.trim();
  const booking={vehicle:val('vehicle'),vehicle_type:val('vehicle'),customer:val('customer'),customer_name:val('customer'),phone,origin:val('origin'),pickup:val('origin'),destination:val('destination'),date:val('date'),travel_date:val('date'),time:val('time'),travel_time:val('time'),details:val('details'),fare:val('fare')?Number(val('fare')):null,status:'নতুন'};
- let saved={...booking,id:Date.now()};
+ const bookingId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16);});
+ let saved={...booking,id:bookingId};
  if(db){
-   const {data,error}=await db.from('bookings').insert(booking).select().single();
+   // INSERT only: avoid SELECT/RETURNING so public users do not need a SELECT policy.
+   const {error}=await db.from('bookings').insert({...booking,id:bookingId});
    if(error){alert('অনলাইন বুকিং সেভ হয়নি: '+error.message);return;}
-   saved=data;
- } else {
-   const list=read('shariatpur_bookings');list.unshift(saved);write('shariatpur_bookings',list);
  }
+ // অনলাইন সেভ সফল হলে (বা ডেমো মোডে) একই বুকিং এই ডিভাইসের হিস্টোরিতেও রাখুন।
+ // ID মিলিয়ে রাখায় একই বুকিং লোকাল হিস্টোরিতে একাধিকবার যোগ হবে না।
+ const list=read('shariatpur_bookings').filter(item=>item.id!==bookingId);
+ list.unshift(saved);write('shariatpur_bookings',list);
  const msg=['নতুন বুকিং অনুরোধ','বুকিং আইডি: '+saved.id,'গাড়ি: '+booking.vehicle,'নাম: '+booking.customer,'মোবাইল: '+booking.phone,'শুরু: '+booking.origin,'গন্তব্য: '+booking.destination,'তারিখ: '+booking.date,'সময়: '+booking.time,'অতিরিক্ত: '+(booking.details||'নেই'),'ভাড়ার প্রস্তাব: '+(booking.fare?booking.fare+' টাকা':'আলোচনা সাপেক্ষ')].join('\n');
+ // WhatsApp-এর Send বাটন চাপা হয়েছে কি না, বাইরের WhatsApp অ্যাপ থেকে ওয়েবসাইট জানতে পারে না।
  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');
- alert(db?'বুকিং অনলাইন ডেটাবেজে সেভ হয়েছে। WhatsApp-এ Send চাপুন।':'ডেমো মোড: বুকিং শুধু এই ডিভাইসে সেভ হয়েছে। অনলাইন ডেটাবেজ চালু করতে ZIP-এর নির্দেশনা অনুসরণ করুন।');
+ alert(db?'বুকিং Supabase ও এই ডিভাইসের হিস্টোরিতে সেভ হয়েছে। এখন WhatsApp-এ তথ্য যাচাই করে Send চাপুন।':'ডেমো মোড: বুকিং শুধু এই ডিভাইসে সেভ হয়েছে; Supabase-এ নয়।');
  showView('history');
 }
 async function renderHistory(){let list=read('shariatpur_bookings');$('historyList').innerHTML=list.length?list.map(b=>`<div class="item"><b>${esc(b.vehicle||b.vehicle_type)} · ${esc(b.destination)}</b><p>আইডি: ${b.id}<br>তারিখ: ${esc(b.date||b.travel_date)} ${esc(b.time||b.travel_time)}<br>শুরু: ${esc(b.origin||b.pickup)}<br>স্ট্যাটাস: <span class="status">${esc(b.status)}</span></p></div>`).join(''):'<p class="muted">এখনো কোনো বুকিং নেই।</p>';}
@@ -132,7 +136,7 @@ async function deleteBooking(id){
 }
 function saveRate(){localStorage.setItem('shariatpur_rate',$('rate').value||'0');alert('রেট সেভ হয়েছে।');}
 async function exportBookings(){let bs=read('shariatpur_bookings');if(db){const result=await db.from('bookings').select('*').order('created_at',{ascending:false});if(result.error){alert(result.error.message);return;}bs=result.data||[];}if(!bs.length){alert('ডাউনলোড করার বুকিং নেই');return;}const cols=['id','vehicle','customer','phone','origin','destination','date','time','fare','status'];const csv=[cols.join(','),...bs.map(b=>cols.map(k=>'"'+String(b[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='shariatpur-bookings.csv';a.click();URL.revokeObjectURL(a.href);}
-async function renderDriver(){let bs=read('shariatpur_bookings');if(db){const {data:{session}}=await db.auth.getSession();if(!session){$('driverBookings').innerHTML='<p class="muted">ড্রাইভার ড্যাশবোর্ড দেখতে অ্যাডমিন/অনুমোদিত অ্যাকাউন্ট দিয়ে লগইন করুন।</p>';return;}const {data,error}=await db.from('bookings').select('*').order('created_at',{ascending:false}).limit(200);if(error){$('driverBookings').textContent=error.message;return;}bs=data||[];}$('driverBookings').innerHTML=bs.length?bs.map(b=>`<div class="item"><b>${esc(b.vehicle||b.vehicle_type)} · ${esc(b.customer||b.customer_name)}</b><p>${esc(b.phone)}<br>${esc(b.origin||b.pickup)} → ${esc(b.destination)}<br>${esc(b.date||b.travel_date)} ${esc(b.time||b.travel_time)}</p><span class="status">${esc(b.status)}</span><label>স্ট্যাটাস আপডেট</label><select onchange="setStatus(${JSON.stringify(b.id)},this.value)">${['নতুন','নিশ্চিত','চলমান','সম্পন্ন','বাতিল'].map(s=>`<option ${b.status===s?'selected':''}>${s}</option>`).join('')}</select></div>`).join(''):'<p class="muted">এখনো বুকিং নেই।</p>';}
+async function renderDriver(){let bs=read('shariatpur_bookings');if(db){const {data:{session}}=await db.auth.getSession();if(!session){$('driverBookings').innerHTML='<p class="muted">ড্রাইভার ড্যাশবোর্ড দেখতে অ্যাডমিন/অনুমোদিত অ্যাকাউন্ট দিয়ে লগইন করুন।</p>';return;}const {data,error}=await db.from('bookings').select('*').order('created_at',{ascending:false}).limit(200);if(error){$('driverBookings').textContent=error.message;return;}bs=data||[];}$('driverBookings').innerHTML=bs.length?bs.map(b=>`<div class="item"><b>${esc(b.vehicle||b.vehicle_type)} · ${esc(b.customer||b.customer_name)}</b><p>${esc(b.phone)}<br>${esc(b.origin||b.pickup)} → ${esc(b.destination)}<br>${esc(b.date||b.travel_date)} ${esc(b.time||b.travel_time)}</p><span class="status">${esc(b.status)}</span><label>স্ট্যাটাস আপডেট</label><select onchange="setStatus(${JSON.stringify(b.id)},this.value)">${['নতুন','নিশ্চিত','চলমান','সম্পন্ন','বাতিল'].map(s=>`<option ${b.status===s?'selected':''}>${s}</option>`).join('')}</select></div>`).join(''):'<p class="muted">এখনো কোনো বুকিং নেই।</p>'; }
 function setStars(n){chosenStars=n;document.querySelectorAll('#starPicker button').forEach((b,i)=>b.textContent=i<n?'★':'☆');}
 async function saveReview(){const t=$('reviewText').value.trim();if(!t){alert('আপনার মতামত লিখুন');return;}const review={name:$('reviewName').value.trim()||'অতিথি',stars:chosenStars,text:t};if(db){const {error}=await db.from('reviews').insert(review);if(error){alert('রিভিউ জমা হয়নি: '+error.message);return;}}else{const rs=read('shariatpur_reviews');rs.unshift({...review,date:new Date().toLocaleDateString('bn-BD')});write('shariatpur_reviews',rs);}$('reviewText').value='';$('reviewName').value='';setStars(5);renderReviews();alert('ধন্যবাদ! আপনার রিভিউ জমা হয়েছে।');}
 async function renderReviews(){let rs=read('shariatpur_reviews');if(db){const {data,error}=await db.from('reviews').select('*').order('created_at',{ascending:false}).limit(100);if(!error)rs=data||[];}$('reviewList').innerHTML=rs.length?rs.map(r=>`<div class="item"><b>${esc(r.name)} <span style="color:#d99a16">${'★'.repeat(r.stars)}</span></b><p>${esc(r.text)}<br><span class="muted">${esc(r.date)}</span></p></div>`).join(''):'<p class="muted">এখনো কোনো রিভিউ নেই।</p>';}
