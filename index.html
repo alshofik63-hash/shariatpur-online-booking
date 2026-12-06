@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#075e54">
+<title>শরীয়তপুর অনলাইন বুকিং সেবা</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,"Noto Sans Bengali",sans-serif;
+ background:#f0f5f4;
+ color:#18332f;
+}
+header{
+ background:linear-gradient(135deg,#064e45,#0b806e);
+ color:white;
+ padding:25px 16px 35px;
+ text-align:center;
+ border-radius:0 0 28px 28px;
+}
+.logo{
+ width:85px;height:85px;
+ margin:auto;
+ display:grid;place-items:center;
+ border-radius:25px;
+ font-size:38px;
+ background:linear-gradient(145deg,#20b99e,#064e45);
+ box-shadow:8px 8px 18px #003d36,
+ -5px -5px 15px #3abca8;
+ transform:perspective(300px) rotateY(-8deg);
+}
+header h1{font-size:24px;margin:15px 0 8px}
+header p{margin:5px 0;font-size:14px}
+.moving{
+ overflow:hidden;
+ white-space:nowrap;
+ margin:20px 0 0;
+ color:#ffe99b;
+ font-weight:bold;
+}
+.moving span{
+ display:inline-block;
+ padding-left:100%;
+ animation:move 15s linear infinite;
+}
+@keyframes move{
+ to{transform:translateX(-100%)}
+}
+.container{
+ max-width:650px;
+ margin:20px auto;
+ padding:0 14px;
+}
+.profile{
+ background:linear-gradient(145deg,#ffffff,#dcebe7);
+ border-radius:22px;
+ padding:18px;
+ display:flex;
+ align-items:center;
+ gap:16px;
+ box-shadow:7px 7px 18px #c8d4d0,
+ -5px -5px 15px white;
+}
+.avatar{
+ width:75px;height:75px;
+ border-radius:20px;
+ background:linear-gradient(145deg,#075e54,#19aa91);
+ display:grid;place-items:center;
+ color:white;font-size:32px;
+ box-shadow:5px 5px 12px #a5b9b2;
+}
+.profile h3{margin:0 0 7px}
+.profile p{margin:4px 0;font-size:13px}
+.status{color:#07815f;font-weight:bold}
+.section-title{
+ text-align:center;
+ margin:27px 0 15px;
+ font-size:21px;
+ color:#075e54;
+}
+.card{
+ background:white;
+ padding:20px;
+ border-radius:20px;
+ margin-bottom:18px;
+ box-shadow:0 5px 18px #dce5e1;
+}
+.card h2{
+ font-size:19px;
+ margin:0 0 17px;
+ color:#075e54;
+}
+label{
+ display:block;
+ font-weight:bold;
+ font-size:14px;
+ margin:13px 0 6px;
+}
+input,select,textarea{
+ width:100%;
+ padding:13px;
+ border:1px solid #d4e1dc;
+ border-radius:11px;
+ font-size:15px;
+ background:#f9fcfb;
+ outline:none;
+}
+input:focus,select:focus,textarea:focus{
+ border-color:#07816c;
+ box-shadow:0 0 0 2px #07816c20;
+}
+textarea{min-height:85px;resize:vertical}
+button{
+ border:0;
+ cursor:pointer;
+ border-radius:12px;
+ padding:14px;
+ font-size:15px;
+ font-weight:bold;
+}
+.submit{
+ width:100%;
+ background:linear-gradient(135deg,#087765,#064e45);
+ color:white;
+ margin-top:18px;
+ box-shadow:0 5px 12px #075e5430;
+}
+.location{
+ width:100%;
+ background:#e2f4ef;
+ color:#075e54;
+ margin-top:10px;
+}
+.info{
+ background:#e5f5ef;
+ color:#075e54;
+ padding:12px;
+ border-radius:10px;
+ font-size:13px;
+ line-height:1.7;
+}
+footer{
+ text-align:center;
+ padding:25px 12px;
+ background:#064e45;
+ color:white;
+ margin-top:30px;
+ font-size:13px;
+}
+#notice{
+ display:none;
+ background:#e4f7eb;
+ color:#087345;
+ border-radius:12px;
+ padding:15px;
+ margin-top:15px;
+ line-height:1.7;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">🚘</div>
+ <h1>শরীয়তপুর অনলাইন বুকিং সেবা</h1>
+ <p>আপনার যাত্রা হোক সহজ ও নিরাপদ</p>
+ <div class="moving">
+  <span>বিশ্বস্ত সেবা • সহজ বুকিং • নিরাপদ যাত্রা • আপনার পাশে আমরা</span>
+ </div>
+</header>
+
+<main class="container">
+
+ <div class="profile">
+  <div class="avatar">👨‍💼</div>
+  <div>
+   <h3>অ্যাডমিন: মুনির</h3>
+   <p>শরীয়তপুর অনলাইন বুকিং</p>
+   <p class="status">● অনলাইন সেবা</p>
+  </div>
+ </div>
+
+ <h2 class="section-title">আমাদের সেবা</h2>
+
+ <div class="card">
+  <h2>🚕 যাত্রী বুকিং</h2>
+  <form id="bookingForm">
+
+   <label>আপনার নাম</label>
+   <input name="name" required placeholder="আপনার নাম লিখুন">
+
+   <label>মোবাইল নম্বর</label>
+   <input name="phone" type="tel" required
+   placeholder="01XXXXXXXXX">
+
+   <label>কোথা থেকে যাবেন?</label>
+   <input name="pickup" required placeholder="যাত্রা শুরুর স্থান">
+
+   <label>কোথায় যাবেন?</label>
+   <input name="destination" required placeholder="গন্তব্য লিখুন">
+
+   <label>যাত্রার তারিখ</label>
+   <input name="date" type="date" required>
+
+   <label>যানবাহন নির্বাচন</label>
+   <select name="vehicle" required>
+    <option value="">নির্বাচন করুন</option>
+    <option>প্রাইভেট কার</option>
+    <option>মাইক্রোবাস</option>
+    <option>মোটরসাইকেল</option>
+    <option>অন্যান্য</option>
+   </select>
+
+   <label>অতিরিক্ত তথ্য</label>
+   <textarea name="details" placeholder="কিছু জানাতে চাইলে লিখুন"></textarea>
+
+   <button class="location" type="button" id="gps">
+    📍 আমার বর্তমান লোকেশন নিন
+   </button>
+   <input type="hidden" name="location" id="location">
+
+   <button class="submit" type="submit">
+    বুকিং সাবমিট করুন
+   </button>
+  </form>
+ </div>
+
+ <div class="card">
+  <h2>🚗 ড্রাইভার আবেদন</h2>
+  <form id="driverForm">
+
+   <label>ড্রাইভারের নাম</label>
+   <input name="name" required placeholder="আপনার নাম">
+
+   <label>মোবাইল নম্বর</label>
+   <input name="phone" type="tel" required placeholder="মোবাইল নম্বর">
+
+   <label>গাড়ির ধরন</label>
+   <select name="vehicle" required>
+    <option value="">নির্বাচন করুন</option>
+    <option>প্রাইভেট কার</option>
+    <option>মাইক্রোবাস</option>
+    <option>মোটরসাইকেল</option>
+    <option>অন্যান্য</option>
+   </select>
+
+   <label>ড্রাইভিং লাইসেন্স আছে?</label>
+   <select name="license" required>
+    <option value="">নির্বাচন করুন</option>
+    <option>হ্যাঁ</option>
+    <option>না</option>
+   </select>
+
+   <label>আপনার ঠিকানা</label>
+   <textarea name="address" required placeholder="ঠিকানা লিখুন"></textarea>
+
+   <button class="submit" type="submit">
+    ড্রাইভার আবেদন করুন
+   </button>
+  </form>
+ </div>
+
+ <div id="notice" role="status"></div>
+
+ <div class="info">
+  <strong>গুরুত্বপূর্ণ:</strong>
+  বুকিং ও ড্রাইভার আবেদন যাচাই করে নিশ্চিত করা হবে।
+  বুকিং নিশ্চিত না হওয়া পর্যন্ত যাত্রা চূড়ান্ত বলে গণ্য হবে না।
+ </div>
+
+</main>
+
+<footer>
+ <p>শরীয়তপুর অনলাইন বুকিং সেবা</p>
+ <p>আপনার নিরাপদ যাত্রাই আমাদের লক্ষ্য ❤️</p>
+</footer>
+
+<script>
+const dateInput=document.querySelector('[name="date"]');
+const today=new Date();
+const localDate=new Date(
+ today.getTime()-today.getTimezoneOffset()*60000
+).toISOString().split('T')[0];
+dateInput.min=localDate;
+
+document.getElementById('gps').addEventListener('click',()=>{
+ if(!navigator.geolocation){
+  alert('আপনার ব্রাউজারে GPS সুবিধা নেই');
+  return;
+ }
+ navigator.geolocation.getCurrentPosition(
+  position=>{
+   const lat=position.coords.latitude;
+   const lon=position.coords.longitude;
+   document.getElementById('location').value=lat+','+lon;
+   alert('লোকেশন নেওয়া হয়েছে');
+  },
+  ()=>alert('লোকেশন পাওয়া যায়নি। GPS অনুমতি দিন।')
+ );
+});
+
+function showDemoMessage(type){
+ const notice=document.getElementById('notice');
+ notice.style.display='block';
+ notice.innerHTML=
+ '<strong>ফর্ম পূরণ সম্পন্ন হয়েছে।</strong><br>'+
+ type+' ফর্মটি প্রস্তুত হয়েছে।<br>'+
+ 'সতর্কতা: এই মুহূর্তে সার্ভারে পাঠানো বা সংরক্ষণ করা হয়নি। '+
+ 'অ্যাডমিনের কাছে পাঠানোর জন্য সার্ভার সংযোগ চালু করতে হবে।';
+ notice.scrollIntoView({behavior:'smooth'});
+}
+
+document.getElementById('bookingForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ if(!e.target.reportValidity())return;
+ showDemoMessage('যাত্রী বুকিং');
+});
+
+document.getElementById('driverForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ if(!e.target.reportValidity())return;
+ showDemoMessage('ড্রাইভার আবেদন');
+});
+</script>
+
+</body>
+</html>
