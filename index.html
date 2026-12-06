@@ -1,7 +1,12 @@
-<html lang="bn"><head>
+<!doctype html>
+<html lang="bn">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#075e54">
+<meta name="application-version" content="2026.12.06-safe-update-1">
+<meta name="description" content="শরীয়তপুরে পিকআপ, প্রাইভেট কার, সিএনজি, মোটরসাইকেল, মাইক্রোবাস ও অ্যাম্বুলেন্স বুকিং সেবা।">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>শরীয়তপুর অনলাইন বুকিং সেবা</title>
 <style>
 :root{--p:#075e54;--p2:#0b806e;--a:#e2f2ed;--ink:#17332e;--muted:#71817d;--bg:#f3f8f6;--line:#e1ebe7;--danger:#b42318}
@@ -9,6 +14,16 @@
 .app{max-width:600px;min-height:100vh;margin:auto;padding-bottom:84px}header{padding:22px 18px 24px;color:#fff;background:linear-gradient(145deg,#064b43,#087b6b 65%,#12a087);border-radius:0 0 26px 26px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-size:20px;font-weight:850}.tag{font-size:12px;opacity:.9;margin-top:4px}.pill{border:1px solid #ffffff75;background:#ffffff20;border-radius:30px;padding:7px 11px;font-size:12px}
 .searchbox{margin-top:18px;background:white;color:var(--ink);padding:13px;border-radius:15px}.searchbox small{display:block;color:var(--muted);margin-top:3px}
+.hero-phone-wrap{display:flex;justify-content:center;padding:8px 0 0;perspective:900px}
+.hero-phone{position:relative;width:min(270px,76vw);min-height:300px;padding:13px;border:5px solid #102b28;border-radius:34px;background:linear-gradient(160deg,#fafffd,#dcefe8);color:var(--ink);box-shadow:0 20px 34px #001b1740,inset 0 0 0 1px #ffffff;transform:rotate(-3deg);overflow:hidden}
+.hero-phone:before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:72px;height:13px;border-radius:0 0 10px 10px;background:#102b28;z-index:2}
+.phone-screen{min-height:270px;border-radius:23px;padding:28px 13px 14px;background:radial-gradient(circle at 80% 10%,#fff 0,#e7f5ef 40%,#cde8df 100%);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.phone-kicker{font-size:10px;font-weight:800;letter-spacing:1px;color:#0b806e}.phone-title{font-size:19px;font-weight:900;line-height:1.45;margin:8px 0;animation:floatText 2.8s ease-in-out infinite}.phone-sub{font-size:12px;color:#536e67;font-weight:700}
+@keyframes floatText{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.phone-title,.slogan-text{animation:none!important}}
+.pin-button{width:94px;height:94px;border:0;border-radius:28px;background:linear-gradient(145deg,#18b99a,#08725f);box-shadow:0 12px 18px #075e5440,inset 0 2px 3px #ffffff80;color:white;font-size:42px;cursor:pointer;transform:rotate(3deg);position:relative}
+.pin-button:after{content:"";position:absolute;inset:8px;border:1px solid #ffffff70;border-radius:22px;pointer-events:none}.phone-location{font-size:10px;color:#315b50;min-height:16px;max-width:100%;overflow-wrap:anywhere}.phone-cta{font-size:11px;font-weight:800;color:#075e54;background:#ffffffc9;border-radius:20px;padding:7px 12px}
+.privacy-consent{display:flex;gap:9px;align-items:flex-start;font-size:12px;line-height:1.5;margin:12px 0;color:#536a64}.privacy-consent input{width:auto;margin:3px 0 0;flex:0 0 auto}.privacy-consent a{color:var(--p);font-weight:700}.privacy-link{display:inline-block;color:var(--p);font-weight:700;margin-top:8px;font-size:12px}
 main{padding:18px 14px}.view{display:none}.view.active{display:block}.head{display:flex;justify-content:space-between;align-items:end;margin:3px 2px 12px}.head h2{font-size:18px;margin:0}.head span,.muted{font-size:12px;color:var(--muted)}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:11px}.card{border:1px solid var(--line);background:white;border-radius:17px;padding:14px;text-align:left;box-shadow:0 5px 15px #173b320b;cursor:pointer;color:var(--ink);font:inherit;min-height:120px}.emoji{width:47px;height:47px;border-radius:15px;display:grid;place-items:center;font-size:26px;margin-bottom:9px;background:var(--a)}.card b{display:block}.card small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
 .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}.quick button,.secondary{background:white;border:1px solid var(--line);border-radius:13px;padding:11px 5px;color:var(--ink);font:inherit;font-size:12px;cursor:pointer}.quick i{display:block;font-style:normal;font-size:20px;margin-bottom:3px}
@@ -20,86 +35,125 @@ label{display:block;font-size:13px;font-weight:700;margin:11px 0 5px}input,texta
 .primary{width:100%;border:0;background:linear-gradient(100deg,var(--p),var(--p2));color:white;font:inherit;font-weight:800;padding:12px;border-radius:11px;margin-top:13px;cursor:pointer}.secondary{padding:10px 12px;font-size:13px}.contact{display:block;text-decoration:none;text-align:center;padding:12px;border-radius:11px;background:var(--a);color:var(--p);font-weight:750;margin-top:9px}
 .hint{font-size:12px;color:var(--muted);line-height:1.6}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.item{border:1px solid var(--line);border-radius:13px;padding:12px;margin:9px 0;background:#fff}.item b{display:block}.item p{font-size:12px;line-height:1.7;margin:5px 0;color:#526a64}.status{display:inline-block;padding:3px 8px;border-radius:20px;background:#e6f3ef;color:var(--p);font-size:11px}.danger{color:var(--danger)}.hidden{display:none!important}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.stat{background:#eaf5f1;padding:12px;border-radius:12px}.stat strong{font-size:22px;display:block}.stars button{border:0;background:none;font-size:25px;color:#e4a11b;padding:3px;cursor:pointer}
 @media(min-width:600px){.app{box-shadow:0 0 35px #173b3210;background:var(--bg)}}
+
+/* Premium curved 3D phone hero: replaces only the top visual; all sections below stay intact. */
+.hero-phone-wrap{display:flex;flex-direction:column;align-items:center;gap:15px;padding:17px 0 4px;perspective:1200px}
+.hero-phone{position:relative;width:min(252px,70vw);height:330px;min-height:330px;padding:8px;border:2px solid #9eb7b0;border-radius:43px;background:linear-gradient(110deg,#102b29 0%,#dce8e4 4%,#172f2d 8%,#071d1c 93%,#91aaa3 97%,#0c2623 100%);color:#17332e;box-shadow:0 30px 44px #001b1759,0 9px 15px #001b1738,inset 0 0 0 2px #ffffff45;transform:rotateY(-13deg) rotateX(4deg) rotateZ(-4deg);overflow:visible;transform-style:preserve-3d;animation:phoneFloat 5s ease-in-out infinite}
+.hero-phone:before{content:"";position:absolute;inset:3px;border-radius:39px;border:1px solid #ffffff9c;pointer-events:none;z-index:3}
+.hero-phone:after{content:"";position:absolute;top:70px;right:-5px;width:4px;height:52px;border-radius:0 5px 5px 0;background:linear-gradient(#d5e5df,#526e67);box-shadow:1px 0 2px #001b1770}
+.phone-side{position:absolute;inset:8px -5px 8px 5px;border-radius:39px;background:linear-gradient(90deg,#0b211f,#6c8981 4%,#102a27 7%,#102a27 96%,#9db7ae);transform:translateZ(-5px);z-index:0}
+.phone-screen{position:relative;height:100%;min-height:0;border-radius:35px;padding:26px 14px 15px;background:radial-gradient(ellipse at 75% 0%,#ffffff 0,#eff9f5 35%,#d4ece3 100%);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff,inset 0 -18px 35px #78b9a326}
+.phone-island{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:77px;height:19px;border-radius:20px;background:#071816;z-index:4;display:flex;align-items:center;justify-content:flex-end;padding:0 8px;gap:5px}.phone-island i{width:5px;height:5px;border-radius:50%;background:#1c5a53}.phone-island b{width:19px;height:5px;border-radius:8px;background:#142a28}
+.phone-status{width:100%;display:flex;justify-content:space-between;font-size:9px;font-weight:800;color:#24463e;padding:0 3px;margin:0 0 15px}
+.phone-brandmark{display:flex;align-items:center;gap:8px;text-align:left;font-size:10px;letter-spacing:.7px;font-weight:900;color:#075e54;line-height:1.05}.phone-brandmark small{font-size:7px;letter-spacing:1.3px;color:#68827a}.mini-mark{display:grid;place-items:center;width:29px;height:29px;border-radius:10px;background:linear-gradient(145deg,#0c947c,#064e45);color:#fff;font-size:18px;box-shadow:0 4px 8px #075e5440}
+.phone-message-window{height:72px;width:100%;overflow:hidden;margin:21px 0 9px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#ffffffa8;border:1px solid #ffffff;box-shadow:0 8px 18px #075e5410}
+.phone-message-track{width:100%;animation:messageRoll 7.2s cubic-bezier(.6,0,.35,1) infinite}.phone-message-track>div{height:72px;display:flex;align-items:center;justify-content:center;padding:7px 9px;font-size:16px;font-weight:950;line-height:1.35;color:#075e54;text-shadow:0 1px #fff}
+@keyframes messageRoll{0%,28%{transform:translateY(0)}33.33%,61.33%{transform:translateY(-72px)}66.66%,94.66%{transform:translateY(-144px)}100%{transform:translateY(0)}}
+.phone-route-art{position:relative;width:100%;height:92px;margin-top:2px;border-radius:18px;background:linear-gradient(145deg,#e6f5ef,#cce8dd);overflow:hidden;box-shadow:inset 0 2px 8px #4c8b7620}.route-line{position:absolute;width:145px;height:49px;border:2px dashed #62a996;border-left-color:transparent;border-bottom-color:transparent;border-radius:50%;left:20px;top:25px;transform:rotate(-15deg)}.route-dot{position:absolute;left:24px;top:55px;width:10px;height:10px;border-radius:50%;background:#0c9279;box-shadow:0 0 0 5px #0c927922}.route-car{position:absolute;right:24px;top:27px;font-size:29px;filter:drop-shadow(0 5px 3px #174d3d35);animation:carGlide 3s ease-in-out infinite}@keyframes carGlide{0%,100%{transform:translateX(0)}50%{transform:translateX(-12px)}}
+.phone-screen-footer{display:flex;justify-content:space-between;width:100%;margin-top:auto;padding:9px 2px 0;color:#50736a;font-size:9px;font-weight:800}
+.phone-button-side{position:absolute;left:-4px;top:87px;width:3px;height:39px;border-radius:4px;background:linear-gradient(#a9c0b8,#294a43);box-shadow:0 34px 0 #49665e}
+@keyframes phoneFloat{0%,100%{transform:rotateY(-13deg) rotateX(4deg) rotateZ(-4deg) translateY(0)}50%{transform:rotateY(-8deg) rotateX(2deg) rotateZ(-2deg) translateY(-7px)}}
+.hero-location-row{display:flex;align-items:center;gap:12px;width:min(300px,84vw);padding:9px 13px;border:1px solid #ffffff66;border-radius:20px;background:linear-gradient(110deg,#ffffff25,#ffffff12);box-shadow:0 10px 22px #00251f24;backdrop-filter:blur(8px)}
+.pin-button{flex:0 0 58px;width:58px;height:58px;border:1px solid #80d6c2;border-radius:19px;background:linear-gradient(145deg,#27d4b0 0%,#0b927b 47%,#075c52 100%);box-shadow:0 9px 0 #03483f,0 15px 19px #001b1745,inset 0 2px 4px #ffffffa6;color:#fff;font-size:32px;cursor:pointer;position:relative;transform:translateY(-3px) rotate(-5deg);text-shadow:0 3px 4px #003b34a8}
+.pin-button:active{transform:translateY(3px) rotate(-5deg);box-shadow:0 3px 0 #03483f,0 7px 10px #001b1740}.pin-button:after{content:"";position:absolute;inset:5px;border:1px solid #ffffff70;border-radius:14px;pointer-events:none}.pin-3d{display:block;filter:drop-shadow(2px 4px 1px #003c35a8)}
+.hero-location-copy{min-width:0;text-align:left;display:flex;flex-direction:column;gap:4px}.hero-location-copy b{font-size:12px;color:#fff}.hero-location-copy span{font-size:10px;color:#d8f4eb;overflow-wrap:anywhere;line-height:1.4}
+@media(prefers-reduced-motion:reduce){.hero-phone,.route-car{animation:none!important}}
+@media(max-width:360px){.hero-phone{width:235px;height:315px}.phone-message-track>div{font-size:14px}.phone-route-art{height:82px}}
+/* FIX: keep the three messages moving inside the phone screen, even when iOS Reduce Motion is enabled */
+.phone-message-window{position:relative;display:block;overflow:hidden;height:72px;flex:0 0 72px}
+.phone-message-track{display:block!important;height:216px!important;width:100%;animation:messageRoll 7.2s linear infinite!important;will-change:transform}
+.phone-message-track>div{height:72px;min-height:72px;box-sizing:border-box}
+@keyframes messageRoll{0%,27%{transform:translate3d(0,0,0)}33.33%,60.33%{transform:translate3d(0,-72px,0)}66.66%,93.66%{transform:translate3d(0,-144px,0)}100%{transform:translate3d(0,0,0)}}
+
 </style>
 </head>
 <body>
 <div class="app">
-<header><div class="top"><div><div class="brand">শরীয়তপুর অনলাইন বুকিং</div><div class="tag">আপনার স্বার্থে আমার স্বার্থে</div></div><div class="pill">শরীয়তপুর</div></div><div class="searchbox"><b>📍 কোথায় যেতে চান?</b><small>গাড়ি বেছে নিন, তথ্য দিন, বুকিং পাঠান</small></div></header>
+<header><div class="top"><div><div class="brand">শরীয়তপুর অনলাইন বুকিং</div><div class="tag">আপনার স্বার্থে আমার স্বার্থে</div></div><div class="pill">শরীয়তপুর</div></div>
+<div class="hero-phone-wrap">
+  <div class="hero-phone" aria-label="3D মোবাইল বুকিং প্রিভিউ">
+    <div class="phone-side"></div>
+    <div class="phone-screen">
+      <div class="phone-island"><i></i><b></b></div>
+      <div class="phone-status"><span>9:41</span><span>● ● ●</span></div>
+      <div class="phone-brandmark"><span class="mini-mark">S</span><span>SHARIATPUR<br><small>ONLINE BOOKING</small></span></div>
+      <div class="phone-message-window"><div class="phone-message-track" id="sloganText">
+        <div>হাতের মুঠোয় নিরাপদ যাত্রা</div>
+        <div>আমরা এখন আরেক ধাপ এগিয়ে</div>
+        <div>বুকিং করুন এখানে</div>
+      </div></div>
+      <div class="phone-route-art"><span class="route-line"></span><span class="route-dot"></span><span class="route-car">🚘</span></div>
+      <div class="phone-screen-footer"><span>সহজ বুকিং</span><span>নিরাপদ যাত্রা</span></div>
+    </div>
+    <div class="phone-button-side"></div>
+  </div>
+  <div class="hero-location-row">
+    <button class="pin-button" type="button" onclick="getCurrentLocation()" aria-label="বর্তমান লোকেশন চালু করুন"><span class="pin-3d">📍</span></button>
+    <div class="hero-location-copy"><b>আপনার লোকেশন চালু করুন</b><span id="phoneLocation">লোকেশন জানতে পিনে চাপ দিন</span></div>
+  </div>
+</div>
+<div class="searchbox"><b>📍 কোথায় যেতে চান?</b><small>গাড়ি বেছে নিন, তথ্য দিন, বুকিং পাঠান</small><a class="privacy-link" href="#" onclick="showView('privacy');return false">গোপনীয়তা ও তথ্য ব্যবহারের নিয়ম</a></div></header>
 <main>
 <section id="home" class="view active">
 <div class="head"><h2>আপনার গাড়ি বেছে নিন</h2><span>সহজ অনলাইন বুকিং</span></div>
 <div class="cards">
-<button class="card" onclick="openBooking('পিকআপ')"><div class="emoji">🚚</div><b>পিকআপ</b><small>মালামাল পরিবহনের জন্য</small></button>
-<button class="card" onclick="openBooking('প্রাইভেট কার')"><div class="emoji">🚘</div><b>প্রাইভেট কার</b><small>আরামদায়ক যাতায়াত</small></button>
-<button class="card" onclick="openBooking('সিএনজি')"><div class="emoji">🛺</div><b>সিএনজি</b><small>স্থানীয় যাতায়াত</small></button>
-<button class="card" onclick="openBooking('মোটরসাইকেল')"><div class="emoji">🏍️</div><b>মোটরসাইকেল</b><small>দ্রুত রাইড</small></button>
-<button class="card" onclick="openBooking('মাইক্রোবাস')"><div class="emoji">🚐</div><b>মাইক্রোবাস</b><small>পরিবার ও দলীয় ভ্রমণ</small></button>
-<button class="card" onclick="openBooking('অ্যাম্বুলেন্স')"><div class="emoji">🚑</div><b>অ্যাম্বুলেন্স</b><small>জরুরি রোগী পরিবহন</small></button>
+<button class="card" onclick="openBooking('পিকআপ')"><b>পিকআপ</b><small>মালামাল পরিবহনের জন্য</small></button>
+<button class="card" onclick="openBooking('প্রাইভেট কার')"><b>প্রাইভেট কার</b><small>আরামদায়ক যাতায়াত</small></button>
+<button class="card" onclick="openBooking('সিএনজি')"><b>সিএনজি</b><small>স্থানীয় যাতায়াত</small></button>
+<button class="card" onclick="openBooking('মোটরসাইকেল')"><b>মোটরসাইকেল</b><small>দ্রুত রাইড</small></button>
+<button class="card" onclick="openBooking('মাইক্রোবাস')"><b>মাইক্রোবাস</b><small>পরিবার ও দলীয় ভ্রমণ</small></button>
+<button class="card" onclick="openBooking('অ্যাম্বুলেন্স')"><b>অ্যাম্বুলেন্স</b><small>জরুরি রোগী পরিবহন</small></button>
 </div>
 <div class="quick"><button onclick="showView('location')"><i>📍</i>লোকেশন</button><button onclick="showView('contact')"><i>📞</i>যোগাযোগ</button><button onclick="showView('history')"><i>📋</i>হিস্টোরি</button></div>
-<div class="notice"><b>ভাড়া ও বুকিং</b><p>ভাড়া চালক/সেবাদাতার সঙ্গে আলোচনা করে নিশ্চিত করুন। বুকিং WhatsApp-এ পাঠালে সেবাদাতা যোগাযোগ করবেন।</p></div>
+<div class="notice"><b>ভাড়া ও বুকিং</b><p>ভাড়া চালক/সেবাদাতার সঙ্গে আলোচনা করে নিশ্চিত করুন। বুকিং WhatsApp-এ পাঠান; একই তথ্য Telegram-এ সেবাদাতাকে নোটিফিকেশন হিসেবে যাবে।</p></div>
 <div class="quick"><button onclick="showView('login')"><i>🔐</i>অ্যাডমিন</button><button onclick="showView('driver')"><i>🚕</i>ড্রাইভার</button><button onclick="showView('review')"><i>⭐</i>রিভিউ</button></div>
 </section>
-
 <section id="booking" class="view"><button class="back" onclick="showView('home')">← ফিরে যান</button><h2>বুকিংয়ের তথ্য দিন</h2><div class="formcard">
-<label>গাড়ির ধরন</label><input id="vehicle" readonly="">
+<label>গাড়ির ধরন</label><input id="vehicle" readonly>
 <label>আপনার নাম</label><input id="customer" autocomplete="name" placeholder="নাম লিখুন">
 <label>মোবাইল নম্বর</label><input id="phone" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX">
 <div class="row"><div><label>কোথা থেকে</label><input id="origin" placeholder="শুরুর স্থান"></div><div><label>কোথায় যাবেন</label><input id="destination" placeholder="গন্তব্য"></div></div>
 <div class="row"><div><label>যাত্রার তারিখ</label><input id="date" type="date"></div><div><label>সময়</label><input id="time" type="time"></div></div>
 <label>যাত্রী/মালামালের তথ্য</label><textarea id="details" placeholder="যাত্রী সংখ্যা, লাগেজ বা বিশেষ নির্দেশনা"></textarea>
 <label>ভাড়ার প্রস্তাব (ঐচ্ছিক, টাকা)</label><input id="fare" type="number" min="0" placeholder="যদি জানা থাকে">
-<button class="primary" id="bookingSubmit" onclick="sendBooking()">WhatsApp-এ বুকিং পাঠান</button><div id="whatsappFallback" class="hidden"></div><p class="hint">বুকিং সেভ হলে WhatsApp খুলবে। তথ্য যাচাই করে Send চাপুন।</p>
+<label class="privacy-consent"><input id="bookingConsent" type="checkbox"><span>আমি সম্মতি দিচ্ছি যে বুকিং সম্পন্ন করতে আমার নাম, ফোন ও যাত্রার তথ্য সেবাদাতার কাছে পাঠানো হবে। <a href="#" onclick="showView('privacy');return false">গোপনীয়তা নীতি</a></span></label>
+<button class="primary" id="bookingSubmit" onclick="sendBooking()">WhatsApp + Telegram-এ বুকিং পাঠান</button><div id="whatsappFallback" class="hidden"></div><p class="hint">বুকিংয়ের তথ্য সেভ হলে WhatsApp খুলবে। Telegram-এ সেবাদাতার নোটিফিকেশন যাবে। WhatsApp-এ Send চাপার আগে তথ্য যাচাই করুন।</p>
 </div></section>
-
-<section id="history" class="view"><button class="back" onclick="showView('home')">← ফিরে যান</button><h2>আমার বুকিং হিস্টোরি</h2><div id="historyList"></div><p class="hint">এই ডিভাইসের ব্রাউজারে সংরক্ষিত বুকিং এখানে দেখা যাবে।</p></section>
-<section id="location" class="view"><button class="back" onclick="showView('home')">← ফিরে যান</button><h2>লোকেশন খুঁজুন</h2><div class="formcard"><label>স্থান বা ঠিকানা</label><input id="mapquery" placeholder="যেমন: শরীয়তপুর সদর"><button class="primary" onclick="mapSearch()">Google Maps-এ খুঁজুন</button></div></section>
-<section id="contact" class="view"><button class="back" onclick="showView('home')">← ফিরে যান</button><h2>যোগাযোগ করুন</h2><div class="formcard"><a class="contact" href="tel:01782962744">📞 01782962744</a><a class="contact" href="https://wa.me/8801782962744" target="_blank" rel="noopener">WhatsApp-এ যোগাযোগ</a></div></section>
-
+<section id="history" class="view"><button class="back" onclick="showView('home')">← ফিরে যান</button><h2>আমার বুকিং হিস্টোরি</h2><div id="historyList"></div><button class="secondary danger" onclick="clearLocalHistory()">এই ডিভাইসের হিস্টোরি মুছুন</button><p class="hint">এই ডিভাইসের ব্রাউজারে সংরক্ষিত বুকিং এখানে দেখা যাবে। হিস্টোরি মুছলে শুধু এই ডিভাইসের কপি মুছবে; অনলাইন বুকিং মুছবে না।</p></section>
+<section id="location" class="view"><button class="back" onclick="showView('home')">← ফিরে যান</button><h2>লোকেশন খুঁজুন</h2><div class="formcard"><button class="primary" onclick="getCurrentLocation()">📍 আমার বর্তমান লোকেশন নিন</button><p id="locationMessage" class="hint">আপনার অনুমতি ছাড়া লোকেশন নেওয়া হবে না।</p><label>স্থান বা ঠিকানা</label><input id="mapquery" placeholder="যেমন: শরীয়তপুর সদর"><button class="primary" onclick="mapSearch()">Google Maps-এ খুঁজুন</button></div></section>
+<section id="privacy" class="view"><button class="back" onclick="showView('home')">← ফিরে যান</button><h2>গোপনীয়তা ও তথ্য ব্যবহারের নিয়ম</h2><div class="formcard"><b>কোন তথ্য নেওয়া হয়</b><p class="hint">বুকিংয়ের জন্য নাম, মোবাইল নম্বর, গাড়ির ধরন, যাত্রার শুরু-শেষ, তারিখ-সময় এবং আপনি দিলে অতিরিক্ত নির্দেশনা নেওয়া হয়। ড্রাইভার আবেদনে নাম, ফোন, গাড়ির নম্বর, কর্মএলাকা এবং ঐচ্ছিক পেমেন্ট রেফারেন্স নেওয়া হয়। লোকেশন কেবল আপনি পিন/লোকেশন বাটনে চাপ দিয়ে অনুমতি দিলে নেওয়া হয়।</p><b>কেন ব্যবহার করা হয়</b><p class="hint">শুধু বুকিং পরিচালনা, চালক/সেবাদাতার সঙ্গে যোগাযোগ এবং বুকিং সংক্রান্ত নোটিফিকেশনের জন্য।</p><b>কোথায় পাঠানো হয়</b><p class="hint">সক্রিয় অনলাইন ডেটাবেসে বুকিং সংরক্ষিত হতে পারে। WhatsApp-এ পাঠানোর আগে আপনি বার্তা দেখতে পারবেন। Telegram-এ শুধু নির্ধারিত সেবাদাতা/অ্যাডমিন চ্যাটে নোটিফিকেশন পাঠানোর জন্য সার্ভার ফাংশন ব্যবহৃত হয়।</p><b>আপনার নিয়ন্ত্রণ</b><p class="hint">লোকেশন অনুমতি না দিলেও ঠিকানা লিখে বুকিং করতে পারবেন। এই ডিভাইসের লোকাল হিস্টোরি আপনি মুছতে পারবেন। সংবেদনশীল পরিচয়পত্র, পাসওয়ার্ড বা OTP বুকিং ফর্মে দেবেন না।</p><b>নিরাপত্তা</b><p class="hint">প্রকাশের আগে Supabase-এ Row Level Security (RLS) ও SECURITY_POLICIES.sql প্রয়োগ করতে হবে। পাবলিক HTML-এ Telegram Bot Token বা Service Role Key রাখা হয় না।</p><p class="hint">সেবা-যোগাযোগ: 01782962744</p></div></section>
+<section id="contact" class="view"><button class="back" onclick="showView('home')">← ফিরে যান</button><h2>যোগাযোগ করুন</h2><div class="formcard"><a class="contact" href="tel:01782962744">📞 01782962744</a><a class="contact" href="https://wa.me/8801782962744" target="_blank" rel="noopener noreferrer">WhatsApp-এ যোগাযোগ</a></div></section>
 <section id="login" class="view"><button class="back" onclick="showView('home')">← ফিরে যান</button><h2>অ্যাডমিন লগইন</h2><div class="formcard"><label>অ্যাডমিন ইমেইল</label><input id="adminEmail" type="email" autocomplete="username"><label>পাসওয়ার্ড</label><input id="adminPassword" type="password" autocomplete="current-password"><button class="primary" onclick="adminLogin()">নিরাপদ লগইন</button><p id="loginMsg" class="hint"></p></div></section>
-
-<section id="admin" class="view"><button class="back" onclick="adminLogout()">← লগআউট</button><h2>অ্যাডমিন ড্যাশবোর্ড</h2><div class="stats"><div class="stat">মোট বুকিং<strong id="totalBookings">0</strong></div><div class="stat">রিভিউ<strong id="totalReviews">0</strong></div></div>
-<div class="panel"><h3>বুকিং পরিচালনা</h3><div id="adminBookings"></div><button class="secondary" onclick="exportBookings()">বুকিং CSV ডাউনলোড</button></div>
-<div class="panel"><h3>ড্রাইভার আবেদন</h3><p class="hint">৩০০ টাকা ফি বাস্তবে যাচাই করে তবেই অনুমোদন দিন। অনুমোদনের আগে Supabase Auth-এ ড্রাইভার অ্যাকাউন্ট তৈরি করুন।</p><div id="adminDriverApplications">লোড হচ্ছে...</div></div>
-</section>
-
-<section id="driver" class="view"><button class="back" onclick="showView('home')">← ফিরে যান</button><h2>ড্রাইভার নিবন্ধন / প্যানেল</h2>
-<div class="formcard"><b>🚕 ড্রাইভার আবেদন</b><p class="hint">আবেদন ফি ৩০০ টাকা। আবেদন যাচাই করে অ্যাডমিন অনুমোদন করবেন।</p>
-<label>আবেদন কার জন্য</label><select id="applicantType" onchange="toggleApplicantFields()"><option value="self">নিজের জন্য</option><option value="on_behalf">অন্য ড্রাইভারের হয়ে</option></select>
-<div id="applicantFields" class="hidden"><label>আবেদনকারীর নাম</label><input id="applicantName" placeholder="আপনার নাম"><label>আবেদনকারীর মোবাইল</label><input id="applicantPhone" inputmode="tel" placeholder="01XXXXXXXXX"></div>
-<label>ড্রাইভারের পূর্ণ নাম</label><input id="driverFullName" placeholder="নাম লিখুন">
-<label>ড্রাইভারের মোবাইল</label><input id="driverPhone" inputmode="tel" placeholder="01XXXXXXXXX">
-<label>গাড়ির ধরন</label><select id="driverVehicle"><option value="">গাড়ি নির্বাচন করুন</option><option>পিকআপ</option><option>প্রাইভেট কার</option><option>সিএনজি</option><option>মোটরসাইকেল</option><option>মাইক্রোবাস</option><option>অ্যাম্বুলেন্স</option></select>
-<label>গাড়ির নম্বর</label><input id="driverVehicleNumber" placeholder="যেমন: ঢাকা মেট্রো-গ ১২-৩৪৫৬">
-<label>কোন এলাকায় সেবা দেবেন</label><input id="driverArea" placeholder="যেমন: শরীয়তপুর সদর">
-<label>পেমেন্ট মাধ্যম (ঐচ্ছিক)</label><select id="driverPaymentMethod"><option value="">নির্বাচন করুন</option><option>bKash</option><option>Nagad</option><option>Rocket</option><option>সরাসরি</option></select>
-<label>পেমেন্ট ট্রানজেকশন আইডি (ঐচ্ছিক)</label><input id="driverTransactionId" placeholder="টাকা পাঠিয়ে থাকলে আইডি লিখুন">
-<p class="hint">পেমেন্ট নম্বর/নির্দেশনা জানতে 01782962744 নম্বরে যোগাযোগ করুন। আবেদন জমা হলেই অনুমোদন হবে না।</p><button class="primary" id="driverApplyButton" onclick="submitDriverApplication()">আবেদন জমা দিন</button><p id="driverApplyMessage" class="hint"></p></div>
-<div class="formcard"><b>ড্রাইভার লগইন</b><label>ইমেইল</label><input id="driverEmail" type="email" autocomplete="username"><label>পাসওয়ার্ড</label><input id="driverPassword" type="password" autocomplete="current-password"><button class="primary" onclick="driverLogin()">ড্রাইভার লগইন</button><p id="driverLoginMessage" class="hint"></p><button class="secondary" onclick="driverLogout()">লগআউট</button></div><div id="driverBookings"></div>
-</section>
-
+<section id="admin" class="view"><button class="back" onclick="adminLogout()">← লগআউট</button><h2>অ্যাডমিন ড্যাশবোর্ড</h2><div class="stats"><div class="stat">মোট বুকিং<strong id="totalBookings">0</strong></div><div class="stat">রিভিউ<strong id="totalReviews">0</strong></div></div><div class="panel"><h3>বুকিং পরিচালনা</h3><div id="adminBookings"></div><button class="secondary" onclick="exportBookings()">বুকিং CSV ডাউনলোড</button></div><div class="panel"><h3>ড্রাইভার আবেদন</h3><p class="hint">৩০০ টাকা ফি বাস্তবে যাচাই করে তবেই অনুমোদন দিন। অনুমোদনের আগে Supabase Auth-এ ড্রাইভার অ্যাকাউন্ট তৈরি করুন। অনুমোদন এখন সার্ভার-সাইড Edge Function দিয়ে হবে; HTML থেকে সরাসরি Paid/Approved করা যাবে না।</p><div id="adminDriverApplications">লোড হচ্ছে...</div></div></section>
+<section id="driver" class="view"><button class="back" onclick="showView('home')">← ফিরে যান</button><h2>ড্রাইভার নিবন্ধন / প্যানেল</h2><div class="formcard"><b>🚕 ড্রাইভার আবেদন</b><p class="hint">আবেদন ফি ৩০০ টাকা। আবেদন যাচাই করে অ্যাডমিন অনুমোদন করবেন।</p><label>আবেদন কার জন্য</label><select id="applicantType" onchange="toggleApplicantFields()"><option value="self">নিজের জন্য</option><option value="on_behalf">অন্য ড্রাইভারের হয়ে</option></select><div id="applicantFields" class="hidden"><label>আবেদনকারীর নাম</label><input id="applicantName" placeholder="আপনার নাম"><label>আবেদনকারীর মোবাইল</label><input id="applicantPhone" inputmode="tel" placeholder="01XXXXXXXXX"></div><label>ড্রাইভারের পূর্ণ নাম</label><input id="driverFullName" placeholder="নাম লিখুন"><label>ড্রাইভারের মোবাইল</label><input id="driverPhone" inputmode="tel" placeholder="01XXXXXXXXX"><label>গাড়ির ধরন</label><select id="driverVehicle"><option value="">গাড়ি নির্বাচন করুন</option><option>পিকআপ</option><option>প্রাইভেট কার</option><option>সিএনজি</option><option>মোটরসাইকেল</option><option>মাইক্রোবাস</option><option>অ্যাম্বুলেন্স</option></select><label>গাড়ির নম্বর</label><input id="driverVehicleNumber" placeholder="যেমন: ঢাকা মেট্রো-গ ১২-৩৪৫৬"><label>কোন এলাকায় সেবা দেবেন</label><input id="driverArea" placeholder="যেমন: শরীয়তপুর সদর"><label>পেমেন্ট মাধ্যম (ঐচ্ছিক)</label><select id="driverPaymentMethod"><option value="">নির্বাচন করুন</option><option>bKash</option><option>Nagad</option><option>Rocket</option><option>সরাসরি</option></select><label>পেমেন্ট ট্রানজেকশন আইডি (ঐচ্ছিক)</label><input id="driverTransactionId" placeholder="টাকা পাঠিয়ে থাকলে আইডি লিখুন"><p class="hint">পেমেন্ট নম্বর/নির্দেশনা জানতে 01782962744 নম্বরে যোগাযোগ করুন। আবেদন জমা হলেই অনুমোদন হবে না।</p><label class="privacy-consent"><input id="driverConsent" type="checkbox"><span>আমি সম্মতি দিচ্ছি যে ড্রাইভার আবেদন যাচাইয়ের জন্য আমার দেওয়া তথ্য অ্যাডমিনের কাছে পাঠানো হবে। <a href="#" onclick="showView('privacy');return false">গোপনীয়তা নীতি</a></span></label><button class="primary" id="driverApplyButton" onclick="submitDriverApplication()">আবেদন জমা দিন</button><p id="driverApplyMessage" class="hint"></p></div><div class="formcard"><b>ড্রাইভার লগইন</b><label>ইমেইল</label><input id="driverEmail" type="email" autocomplete="username"><label>পাসওয়ার্ড</label><input id="driverPassword" type="password" autocomplete="current-password"><button class="primary" onclick="driverLogin()">ড্রাইভার লগইন</button><p id="driverLoginMessage" class="hint"></p><button class="secondary" onclick="driverLogout()">লগআউট</button></div><div id="driverBookings"></div></section>
 <section id="review" class="view"><button class="back" onclick="showView('home')">← ফিরে যান</button><h2>রেটিং ও রিভিউ</h2><div class="formcard"><label>আপনার নাম (ঐচ্ছিক)</label><input id="reviewName" placeholder="নাম"><label>রেটিং দিন</label><div class="stars" id="starPicker"><button type="button" onclick="setStars(1)">★</button><button type="button" onclick="setStars(2)">★</button><button type="button" onclick="setStars(3)">★</button><button type="button" onclick="setStars(4)">★</button><button type="button" onclick="setStars(5)">★</button></div><label>মতামত</label><textarea id="reviewText" placeholder="আপনার অভিজ্ঞতা লিখুন"></textarea><button class="primary" onclick="saveReview()">রিভিউ জমা দিন</button></div><div id="reviewList"></div></section>
 </main>
 <nav class="bottom"><button class="active" onclick="navTo('home',this)"><span>⌂</span>হোম</button><button onclick="navTo('booking',this)"><span>▣</span>বুকিং</button><button onclick="navTo('history',this)"><span>▤</span>হিস্টোরি</button><button onclick="navTo('contact',this)"><span>☎</span>যোগাযোগ</button></nav>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+"use strict";
 const SUPABASE_URL="https://gnyindizcexkuuralnby.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_dpwDISoGYwfFEyADJ6dqYw_BHrtY7tV";
+const TELEGRAM_FUNCTION_URL="https://gnyindizcexkuuralnby.supabase.co/functions/v1/quick-endpoint";
 const db=window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
 const WA="8801782962744";let chosenStars=5;
 const $=id=>document.getElementById(id);
+let lastCoordinates=null;
 const read=k=>{try{return JSON.parse(localStorage.getItem(k)||"[]")}catch(e){return []}};
 const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$(id).classList.add("active");if(id==="history")renderHistory();if(id==="review")renderReviews();if(id==="admin")renderAdmin();if(id==="driver")renderDriver();}
-function navTo(id,el){
- if(id==="booking"&&!$("vehicle").value){alert("আগে হোম থেকে আপনার গাড়ি বেছে নিন।");showView("home");id="home";}
- showView(id);document.querySelectorAll(".bottom button").forEach(b=>b.classList.remove("active"));
- const active=[...document.querySelectorAll(".bottom button")].find(b=>b.getAttribute("onclick")?.includes("'"+id+"'"));if(active)active.classList.add("active");
-}
+function navTo(id){if(id==="booking"&&!$("vehicle").value){alert("আগে হোম থেকে আপনার গাড়ি বেছে নিন।");showView("home");id="home";}showView(id);document.querySelectorAll(".bottom button").forEach(b=>b.classList.toggle("active",b.getAttribute("onclick")?.includes("'"+id+"'")));}
 function openBooking(type){$("vehicle").value=type;showView("booking");document.querySelectorAll(".bottom button").forEach(b=>b.classList.remove("active"));document.querySelectorAll(".bottom button")[1].classList.add("active");}
+async function sendTelegramNotification(payload){
+  const response=await fetch(TELEGRAM_FUNCTION_URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY},body:JSON.stringify(payload)});
+  let result={};try{result=await response.json()}catch(_){}
+  if(!response.ok||result.ok===false)throw new Error(result.error||("Telegram endpoint HTTP "+response.status));
+  return result;
+}
 async function sendBooking(){
+ if(!$("bookingConsent").checked){alert("বুকিং পাঠাতে তথ্য ব্যবহারের সম্মতি দিন।");$("bookingConsent").focus();return;}
  const ids=["customer","phone","origin","destination","date","time"];
  for(const id of ids){if(!$(id).value.trim()){alert("সব প্রয়োজনীয় তথ্য পূরণ করুন");$(id).focus();return;}}
  const phone=$("phone").value.trim();if(!/^01[3-9]\d{8}$/.test(phone)){alert("সঠিক বাংলাদেশি মোবাইল নম্বর লিখুন");$("phone").focus();return;}
@@ -111,22 +165,21 @@ async function sendBooking(){
  try{
   if(db){const {error}=await db.from("bookings").insert({...booking,id});if(error){if(tab)tab.close();alert("অনলাইন বুকিং সেভ হয়নি: "+error.message);return;}}
   const list=read("shariatpur_bookings").filter(x=>x.id!==id);list.unshift({...booking,id});write("shariatpur_bookings",list);
+  let telegramSent=false,telegramError="";
+  try{await sendTelegramNotification({action:"booking",bookingId:id,name:booking.customer,phone:booking.phone,vehicle:booking.vehicle,from:booking.origin,to:booking.destination,date:booking.date,time:booking.time,details:booking.details,fare:booking.fare??""});telegramSent=true;}
+  catch(e){telegramError=e.message;console.error("Telegram booking notification failed:",e);}
   const url="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
   if(tab&&!tab.closed)tab.location.href=url;else{$("whatsappFallback").innerHTML='<a class="contact" href="'+esc(url)+'" target="_blank" rel="noopener">WhatsApp খুলুন</a>';$("whatsappFallback").classList.remove("hidden");}
-  alert(db?"বুকিং অনলাইনে ও এই ডিভাইসে সেভ হয়েছে। WhatsApp-এ Send চাপুন।":"ডেমো মোড: বুকিং শুধু এই ডিভাইসে সেভ হয়েছে।");showView("history");
+  if(!db)alert("ডেমো মোড: বুকিং শুধু এই ডিভাইসে সেভ হয়েছে; অনলাইন ডেটাবেসে নয়।"+(telegramSent?" Telegram-এ নোটিফিকেশন গেছে।":" Telegram নোটিফিকেশন যায়নি: "+telegramError));
+  else alert("বুকিং অনলাইনে ও এই ডিভাইসে সেভ হয়েছে। "+(telegramSent?"Telegram-এ নোটিফিকেশন গেছে।":"Telegram নোটিফিকেশন যায়নি: "+telegramError)+" WhatsApp-এ Send চাপুন।");
+  showView("history");
  }catch(e){if(tab)tab.close();alert("সমস্যা: "+e.message);}finally{btn.disabled=false;}
 }
 function renderHistory(){const a=read("shariatpur_bookings");$("historyList").innerHTML=a.length?a.map(b=>'<div class="item"><b>'+esc(b.vehicle)+' · '+esc(b.destination)+'</b><p>আইডি: '+esc(b.id)+'<br>তারিখ: '+esc(b.date)+' '+esc(b.time)+'<br>শুরু: '+esc(b.origin)+'<br>স্ট্যাটাস: <span class="status">'+esc(b.status)+'</span></p></div>').join(""):'<p class="muted">এখনো কোনো বুকিং নেই।</p>';}
-function mapSearch(){const q=$("mapquery").value.trim();if(!q){alert("একটি স্থান লিখুন");return;}window.open("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q),"_blank");}
-async function adminLogin(){
- if(!db){$("loginMsg").textContent="Supabase সংযোগ নেই।";return;}
- const email=$("adminEmail").value.trim(),password=$("adminPassword").value;if(!email||!password){$("loginMsg").textContent="ইমেইল ও পাসওয়ার্ড দিন।";return;}
- $("loginMsg").textContent="যাচাই হচ্ছে...";
- const {data,error}=await db.auth.signInWithPassword({email,password});if(error){$("loginMsg").textContent="লগইন হয়নি: "+error.message;return;}
- const {data:row,error:e}=await db.from("admin_users").select("user_id").eq("user_id",data.user.id).maybeSingle();
- if(e||!row){await db.auth.signOut();$("loginMsg").textContent=e?"অ্যাডমিন যাচাই হয়নি: "+e.message:"এই অ্যাকাউন্ট অ্যাডমিন নয়।";return;}
- $("adminPassword").value="";$("loginMsg").textContent="";showView("admin");
-}
+function mapSearch(){const q=$("mapquery").value.trim();if(!q){alert("একটি স্থান লিখুন");return;}window.open("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q),"_blank","noopener,noreferrer");}
+function getCurrentLocation(){const status=$("locationMessage"),phoneStatus=$("phoneLocation");const say=m=>{if(status)status.textContent=m;if(phoneStatus)phoneStatus.textContent=m;};if(!window.isSecureContext){say("নিরাপদ HTTPS সংযোগে খুলুন, তারপর লোকেশন চালু করুন।");return;}if(!navigator.geolocation){say("এই ব্রাউজারে লোকেশন সুবিধা নেই। ঠিকানা লিখে বুকিং করতে পারবেন।");return;}say("আপনার অনুমতি চাওয়া হচ্ছে…");navigator.geolocation.getCurrentPosition(pos=>{const lat=Number(pos.coords.latitude),lon=Number(pos.coords.longitude);if(!Number.isFinite(lat)||!Number.isFinite(lon)){say("লোকেশন সঠিকভাবে পাওয়া যায়নি। ঠিকানা লিখুন।");return;}lastCoordinates={lat,lon};const link="https://www.google.com/maps?q="+encodeURIComponent(lat+","+lon);if(status)status.innerHTML='লোকেশন পাওয়া গেছে। <a href="'+link+'" target="_blank" rel="noopener noreferrer">Google Maps-এ দেখুন</a>';if(phoneStatus)phoneStatus.textContent=`লোকেশন পাওয়া গেছে: ${lat.toFixed(4)}, ${lon.toFixed(4)}`;if($("origin")&&!$("origin").value.trim())$("origin").value=`বর্তমান লোকেশন (${lat.toFixed(5)}, ${lon.toFixed(5)})`;if($("mapquery"))$("mapquery").value=lat+","+lon;},err=>{const m=err.code===1?"লোকেশন অনুমতি দেওয়া হয়নি। চাইলে ঠিকানা লিখুন।":err.code===2?"বর্তমান লোকেশন পাওয়া যাচ্ছে না।":"লোকেশন পেতে সময় শেষ হয়েছে। আবার চেষ্টা করুন।";say(m);},{enableHighAccuracy:true,timeout:15000,maximumAge:60000});}
+function clearLocalHistory(){if(!confirm("এই ডিভাইসের সংরক্ষিত বুকিং হিস্টোরি মুছবেন? অনলাইন ডেটা মুছবে না।"))return;localStorage.removeItem("shariatpur_bookings");renderHistory();}
+async function adminLogin(){if(!db){$("loginMsg").textContent="Supabase সংযোগ নেই।";return;}const email=$("adminEmail").value.trim(),password=$("adminPassword").value;if(!email||!password){$("loginMsg").textContent="ইমেইল ও পাসওয়ার্ড দিন।";return;}$("loginMsg").textContent="যাচাই হচ্ছে...";const {data,error}=await db.auth.signInWithPassword({email,password});if(error){$("loginMsg").textContent="লগইন হয়নি: "+error.message;return;}const {data:row,error:e}=await db.from("admin_users").select("user_id").eq("user_id",data.user.id).maybeSingle();if(e||!row){await db.auth.signOut();$("loginMsg").textContent=e?"অ্যাডমিন যাচাই হয়নি: "+e.message:"এই অ্যাকাউন্ট অ্যাডমিন নয়।";return;}$("adminPassword").value="";$("loginMsg").textContent="";showView("admin");}
 async function adminLogout(){if(db)await db.auth.signOut();showView("home");}
 async function isAdmin(){if(!db)return false;const {data:{session}}=await db.auth.getSession();if(!session)return false;const {data}=await db.from("admin_users").select("user_id").eq("user_id",session.user.id).maybeSingle();return !!data;}
 async function renderAdmin(){
@@ -144,6 +197,7 @@ async function deleteBooking(id){if(!(await isAdmin())||!confirm("এই বু�
 async function exportBookings(){if(!(await isAdmin()))return;const {data,error}=await db.from("bookings").select("*").order("created_at",{ascending:false});if(error){alert(error.message);return;}if(!data.length){alert("কোনো বুকিং নেই");return;}const cols=["id","customer_name","phone","origin","destination","vehicle_type","travel_date","travel_time","fare","status","driver_user_id"];const csv=[cols.join(","),...data.map(r=>cols.map(k=>'"'+String(r[k]??"").replace(/"/g,'""')+'"').join(","))].join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));a.download="shariatpur-bookings.csv";a.click();URL.revokeObjectURL(a.href);}
 function toggleApplicantFields(){$("applicantFields").classList.toggle("hidden",$("applicantType").value!=="on_behalf");}
 async function submitDriverApplication(){
+ if(!$("driverConsent").checked){alert("ড্রাইভার আবেদন জমা দিতে তথ্য ব্যবহারের সম্মতি দিন।");$("driverConsent").focus();return;}
  if(!db){$("driverApplyMessage").textContent="Supabase সংযোগ নেই।";return;}
  const v=id=>$(id).value.trim(),required=["driverFullName","driverPhone","driverVehicle","driverVehicleNumber","driverArea"];
  for(const id of required){if(!v(id)){alert("সব প্রয়োজনীয় তথ্য পূরণ করুন");$(id).focus();return;}}
@@ -153,43 +207,25 @@ async function submitDriverApplication(){
  try{
   const payload={applicant_type:type,applicant_name:type==="on_behalf"?v("applicantName"):null,applicant_phone:type==="on_behalf"?v("applicantPhone"):null,full_name:v("driverFullName"),phone:v("driverPhone"),vehicle_type:v("driverVehicle"),vehicle_number:v("driverVehicleNumber"),service_area:v("driverArea"),status:"pending",payment_status:"unpaid",fee_amount:300,payment_method:v("driverPaymentMethod")||null,transaction_id:v("driverTransactionId")||null};
   const {error}=await db.from("driver_applications").insert(payload);if(error){$("driverApplyMessage").textContent="আবেদন জমা হয়নি: "+error.message;return;}
-  ["applicantName","applicantPhone","driverFullName","driverPhone","driverVehicle","driverVehicleNumber","driverArea","driverPaymentMethod","driverTransactionId"].forEach(id=>$(id).value="");$("applicantType").value="self";toggleApplicantFields();$("driverApplyMessage").textContent="আবেদন জমা হয়েছে। ৩০০ টাকা ফি ও তথ্য যাচাইয়ের পর অনুমোদন হবে।";
+  let telegramMessage="";try{await sendTelegramNotification({action:"driver-application",driverName:payload.full_name,driverPhone:payload.phone,vehicle:payload.vehicle_type,plate:payload.vehicle_number,area:payload.service_area,applicantType:payload.applicant_type,applicantName:payload.applicant_name||"",applicantPhone:payload.applicant_phone||"",payMethod:payload.payment_method||"",trxId:payload.transaction_id||"",fee:payload.fee_amount});}catch(e){telegramMessage=" তবে Telegram নোটিফিকেশন যায়নি: "+e.message;console.error("Telegram driver notification failed:",e);}
+  ["applicantName","applicantPhone","driverFullName","driverPhone","driverVehicle","driverVehicleNumber","driverArea","driverPaymentMethod","driverTransactionId"].forEach(id=>$(id).value="");$("applicantType").value="self";toggleApplicantFields();$("driverApplyMessage").textContent="আবেদন জমা হয়েছে। ৩০০ টাকা ফি ও তথ্য যাচাইয়ের পর অনুমোদন হবে।"+(telegramMessage||" Telegram-এ নোটিফিকেশন পাঠানো হয়েছে।");
  }catch(e){$("driverApplyMessage").textContent="সমস্যা: "+e.message;}finally{btn.disabled=false;}
 }
-async function approveDriver(id){
- if(!(await isAdmin())){alert("অ্যাডমিন অনুমতি নেই।");return;}
- const uid=prompt("Supabase Dashboard → Authentication → Users থেকে ড্রাইভারের User UID কপি করুন:");if(!uid)return;
- const clean=uid.trim();if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(clean)){alert("সঠিক User UUID দিন।");return;}
- if(!confirm("ড্রাইভারের পরিচয়, UUID এবং ৩০০ টাকা ফি যাচাই করেছেন?"))return;
- const {error}=await db.from("driver_applications").update({status:"approved",payment_status:"paid",driver_user_id:clean,approved_at:new Date().toISOString()}).eq("id",id);
- if(error){alert("অনুমোদন হয়নি: "+error.message);return;}alert("ড্রাইভার অনুমোদিত ও অ্যাকাউন্টের সঙ্গে যুক্ত হয়েছে।");renderAdmin();
-}
+async function approveDriver(id){if(!(await isAdmin())){alert("অ্যাডমিন অনুমতি নেই।");return;}const uid=prompt("Supabase Authentication → Users থেকে ড্রাইভারের User UID দিন:");if(!uid)return;const clean=uid.trim();if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(clean)){alert("সঠিক User UUID দিন।");return;}if(!confirm("ড্রাইভারের পরিচয় ও ৩০০ টাকা পেমেন্ট বাস্তবে যাচাই করেছেন? সার্ভারও অ্যাডমিন অনুমতি যাচাই করবে।"))return;const {data:{session}}=await db.auth.getSession();if(!session){alert("অ্যাডমিন সেশন শেষ হয়েছে। আবার লগইন করুন।");return;}try{const response=await fetch(TELEGRAM_FUNCTION_URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+session.access_token},body:JSON.stringify({action:"approve-driver",driverApplicationId:id,driverUserId:clean,paymentVerified:true})});let result={};try{result=await response.json();}catch(_){}if(!response.ok||result.ok!==true){throw new Error(result.error||"সার্ভার নিরাপদ অনুমোদন গ্রহণ করেনি। Edge Function-এ approve-driver অ্যাকশন যোগ ও সার্ভার-সাইড অ্যাডমিন যাচাই না থাকলে অনুমোদন হবে না।");}alert("সার্ভার অনুমোদন নিশ্চিত করেছে।");await renderAdmin();}catch(e){console.error("Secure driver approval failed",e);alert("নিরাপদ অনুমোদন সম্পন্ন হয়নি: "+e.message+"\nকোনো পেমেন্ট/অনুমোদন স্ট্যাটাস পরিবর্তন করা হয়নি।");}}
 async function rejectDriver(id){if(!(await isAdmin())){alert("অ্যাডমিন অনুমতি নেই।");return;}if(!confirm("এই আবেদন বাতিল করবেন?"))return;const {error}=await db.from("driver_applications").update({status:"rejected"}).eq("id",id);if(error)alert(error.message);else renderAdmin();}
-async function driverLogin(){
- if(!db){$("driverLoginMessage").textContent="Supabase সংযোগ নেই।";return;}
- const email=$("driverEmail").value.trim(),password=$("driverPassword").value;if(!email||!password){$("driverLoginMessage").textContent="ইমেইল ও পাসওয়ার্ড দিন।";return;}
- $("driverLoginMessage").textContent="যাচাই হচ্ছে...";
- const {data,error}=await db.auth.signInWithPassword({email,password});if(error){$("driverLoginMessage").textContent="লগইন হয়নি: "+error.message;return;}
- const {data:app,error:ae}=await db.from("driver_applications").select("id,full_name").eq("driver_user_id",data.user.id).eq("status","approved").eq("payment_status","paid").maybeSingle();
- if(ae||!app){await db.auth.signOut();$("driverLoginMessage").textContent=ae?"অনুমোদন যাচাই হয়নি: "+ae.message:"এই অ্যাকাউন্ট অনুমোদিত ড্রাইভার নয়।";return;}
- $("driverPassword").value="";$("driverLoginMessage").textContent="স্বাগতম, "+app.full_name;await renderDriver();
-}
+async function driverLogin(){if(!db){$("driverLoginMessage").textContent="Supabase সংযোগ নেই।";return;}const email=$("driverEmail").value.trim(),password=$("driverPassword").value;if(!email||!password){$("driverLoginMessage").textContent="ইমেইল ও পাসওয়ার্ড দিন।";return;}$("driverLoginMessage").textContent="যাচাই হচ্ছে...";const {data,error}=await db.auth.signInWithPassword({email,password});if(error){$("driverLoginMessage").textContent="লগইন হয়নি: "+error.message;return;}const {data:app,error:ae}=await db.from("driver_applications").select("id,full_name").eq("driver_user_id",data.user.id).eq("status","approved").eq("payment_status","paid").maybeSingle();if(ae||!app){await db.auth.signOut();$("driverLoginMessage").textContent=ae?"অনুমোদন যাচাই হয়নি: "+ae.message:"এই অ্যাকাউন্ট অনুমোদিত ড্রাইভার নয়।";return;}$("driverPassword").value="";$("driverLoginMessage").textContent="স্বাগতম, "+app.full_name;await renderDriver();}
 async function driverLogout(){if(db)await db.auth.signOut();$("driverBookings").innerHTML="";$("driverLoginMessage").textContent="লগআউট হয়েছে।";}
-async function renderDriver(){
- const box=$("driverBookings");if(!db){box.textContent="Supabase সংযোগ প্রয়োজন।";return;}
- const {data:{session}}=await db.auth.getSession();if(!session){box.innerHTML='<p class="muted">ড্রাইভার বুকিং দেখতে লগইন করুন।</p>';return;}
- const {data:app,error:ae}=await db.from("driver_applications").select("id").eq("driver_user_id",session.user.id).eq("status","approved").eq("payment_status","paid").maybeSingle();
- if(ae||!app){box.textContent="এই অ্যাকাউন্টে অনুমোদিত ড্রাইভার প্রবেশাধিকার নেই।";return;}
- const {data:bs,error}=await db.from("bookings").select("*").eq("driver_user_id",session.user.id).order("created_at",{ascending:false}).limit(200);
- if(error){box.textContent="বুকিং লোড হয়নি: "+error.message;return;}
- box.innerHTML=bs.length?bs.map(b=>'<div class="item"><b>'+esc(b.vehicle||b.vehicle_type)+' · '+esc(b.customer||b.customer_name)+'</b><p>'+esc(b.phone)+'<br>'+esc(b.origin||b.pickup)+' → '+esc(b.destination)+'<br>'+esc(b.date||b.travel_date)+' '+esc(b.time||b.travel_time)+'</p><span class="status">'+esc(b.status)+'</span><label>স্ট্যাটাস আপডেট</label><select onchange="setDriverStatus('+JSON.stringify(b.id)+',this.value)">'+["নতুন","নিশ্চিত","চলমান","সম্পন্ন","বাতিল"].map(x=>'<option '+(b.status===x?"selected":"")+'>'+x+'</option>').join("")+'</select></div>').join(""):'<p class="muted">আপনার নামে এখনো বুকিং বরাদ্দ হয়নি।</p>';
-}
+async function renderDriver(){const box=$("driverBookings");if(!db){box.textContent="Supabase সংযোগ প্রয়োজন।";return;}const {data:{session}}=await db.auth.getSession();if(!session){box.innerHTML='<p class="muted">ড্রাইভার বুকিং দেখতে লগইন করুন।</p>';return;}const {data:app,error:ae}=await db.from("driver_applications").select("id").eq("driver_user_id",session.user.id).eq("status","approved").eq("payment_status","paid").maybeSingle();if(ae||!app){box.textContent="এই অ্যাকাউন্টে অনুমোদিত ড্রাইভার প্রবেশাধিকার নেই।";return;}const {data:bs,error}=await db.from("bookings").select("*").eq("driver_user_id",session.user.id).order("created_at",{ascending:false}).limit(200);if(error){box.textContent="বুকিং লোড হয়নি: "+error.message;return;}box.innerHTML=bs.length?bs.map(b=>'<div class="item"><b>'+esc(b.vehicle||b.vehicle_type)+' · '+esc(b.customer||b.customer_name)+'</b><p>'+esc(b.phone)+'<br>'+esc(b.origin||b.pickup)+' → '+esc(b.destination)+'<br>'+esc(b.date||b.travel_date)+' '+esc(b.time||b.travel_time)+'</p><span class="status">'+esc(b.status)+'</span><label>স্ট্যাটাস আপডেট</label><select onchange="setDriverStatus('+JSON.stringify(b.id)+',this.value)">'+["নতুন","নিশ্চিত","চলমান","সম্পন্ন","বাতিল"].map(x=>'<option '+(b.status===x?"selected":"")+'>'+x+'</option>').join("")+'</select></div>').join(""):'<p class="muted">আপনার নামে এখনো বুকিং বরাদ্দ হয়নি।</p>';}
 async function setDriverStatus(id,status){if(!["নতুন","নিশ্চিত","চলমান","সম্পন্ন","বাতিল"].includes(status)||!db)return;const {data:{session}}=await db.auth.getSession();if(!session)return;const {data:app,error:ae}=await db.from("driver_applications").select("id").eq("driver_user_id",session.user.id).eq("status","approved").eq("payment_status","paid").maybeSingle();if(ae||!app){alert("অনুমোদিত ড্রাইভার অ্যাক্সেস নেই।");return;}const {error}=await db.from("bookings").update({status}).eq("id",id).eq("driver_user_id",session.user.id);if(error){alert("স্ট্যাটাস আপডেট হয়নি: "+error.message);return;}renderDriver();}
 function setStars(n){chosenStars=n;document.querySelectorAll("#starPicker button").forEach((b,i)=>b.textContent=i<n?"★":"☆");}
 async function saveReview(){const t=$("reviewText").value.trim();if(!t){alert("আপনার মতামত লিখুন");return;}const review={name:$("reviewName").value.trim()||"অতিথি",stars:chosenStars,text:t};if(db){const {error}=await db.from("reviews").insert(review);if(error){alert("রিভিউ জমা হয়নি: "+error.message);return;}}else{const a=read("shariatpur_reviews");a.unshift({...review,date:new Date().toLocaleDateString("bn-BD")});write("shariatpur_reviews",a);}$("reviewText").value="";$("reviewName").value="";setStars(5);renderReviews();alert("ধন্যবাদ! রিভিউ জমা হয়েছে।");}
 async function renderReviews(){let a=read("shariatpur_reviews");if(db){const {data,error}=await db.from("reviews").select("*").order("created_at",{ascending:false}).limit(100);if(!error)a=data||[];}$("reviewList").innerHTML=a.length?a.map(r=>'<div class="item"><b>'+esc(r.name)+' <span style="color:#d99a16">'+ "★".repeat(Number(r.stars)||0)+'</span></b><p>'+esc(r.text)+'<br><span class="muted">'+esc(r.date||(r.created_at?new Date(r.created_at).toLocaleDateString("bn-BD"):""))+'</span></p></div>').join(""):'<p class="muted">এখনো কোনো রিভিউ নেই।</p>';}
+// Prevent selecting a past travel date; existing booking data and features remain untouched.
+(function(){const d=$("date");if(d){const now=new Date();const local=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);d.min=local;}})();
 setStars(5);
 </script>
+<script>
 
-
-</body></html>
+</script>
+</body>
+</html>
