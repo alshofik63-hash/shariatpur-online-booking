@@ -161,7 +161,7 @@ async function renderBookings(d){
     +'<label>স্ট্যাটাস আপডেট</label><select data-id="'+esc(b.id)+'">'+STATUSES.map(x=>'<option'+(b.status===x?' selected':'')+'>'+x+'</option>').join("")+'</select>'
     +'<div class="track-actions"><button class="sec" type="button" data-track-start="'+esc(b.id)+'">📍 লাইভ লোকেশন চালু</button><button class="sec danger hidden" type="button" data-track-stop="'+esc(b.id)+'">লোকেশন বন্ধ</button></div><div class="track-link hidden" data-track-link="'+esc(b.id)+'"></div></div>';
   }).join("");
-  box.querySelectorAll("select[data-id]").forEach(s=>s.addEventListener("change",()=>setStatus(s.dataset.id,s.value)));
+  box.querySelectorAll("select[data-id]").forEach(s=>s.addEventListener("change",()=>setStatus(s.dataset.id,s.value,s)));
   box.querySelectorAll("[data-track-start]").forEach(b=>b.addEventListener("click",()=>startDriverTracking(b.dataset.trackStart,b)));
   box.querySelectorAll("[data-track-stop]").forEach(b=>b.addEventListener("click",()=>stopDriverTracking(b.dataset.trackStop,b)));
   box.querySelectorAll("[data-copy-track]").forEach(b=>b.addEventListener("click",()=>{navigator.clipboard?.writeText(b.dataset.copyTrack).then(()=>alert("ট্র্যাকিং লিংক কপি হয়েছে।")).catch(()=>alert("লিংকটি চেপে ধরে কপি করুন।"));}));
@@ -252,12 +252,21 @@ async function showCustomerTracker(token){
   setInterval(refresh,10000);
 }
 
-async function setStatus(id,status){
+async function setStatus(id,status,control){
   if(!STATUSES.includes(status))return;
   const d=await getApprovedDriver();
   if(!d){alert("অনুমোদিত ড্রাইভার অ্যাক্সেস নেই। আবার লগইন করুন।");init();return;}
   const {error}=await db.from("bookings").update({status}).eq("id",id).eq("driver_user_id",d.uid);
-  if(error){alert("স্ট্যাটাস আপডেট হয়নি: "+error.message);}
+  if(error){alert("স্ট্যাটাস আপডেট হয়নি: "+error.message);return;}
+  // Start GPS automatically after the driver's confirm/ongoing status action.
+  const card=control?.closest(".item");
+  if(status==="নিশ্চিত"||status==="চলমান"){
+    const start=card?.querySelector("[data-track-start]");
+    if(start&&!activeLocationWatches.has(String(id)))startDriverTracking(id,start);
+  }else if(status==="সম্পন্ন"||status==="বাতিল"){
+    const stop=card?.querySelector("[data-track-stop]");
+    if(stop&&!stop.classList.contains("hidden"))await stopDriverTracking(id,stop);
+  }
   renderBookings(d);
 }
 
