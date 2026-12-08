@@ -84,6 +84,7 @@ main{padding:19px 14px 105px}.welcome-row{display:flex;align-items:center;justif
 .premium-bottom{width:min(620px,100%);grid-template-columns:repeat(5,1fr);padding:8px 5px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px #132b350d;border-radius:20px 20px 0 0}.premium-bottom button{font-size:10px}.premium-bottom button span{font-size:19px}.premium-bottom .call-tab span{width:48px;height:48px;margin:-20px auto 2px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#12cb82,#07965f);color:#fff;font-size:22px;box-shadow:0 6px 14px #079b6340;border:4px solid #f7f9fc}
 @media(max-width:370px){.premium-brand span{font-size:19px}.scene-copy h1{font-size:21px}.premium-cards .vehicle-photo{height:88px}.why-grid b{font-size:8px}}
 
+.premium-bottom{grid-template-columns:repeat(6,minmax(0,1fr))!important}.premium-bottom button{font-size:10px}.premium-bottom button span{font-size:18px}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#075e54"></head>
 <body>
@@ -121,8 +122,17 @@ main{padding:19px 14px 105px}.welcome-row{display:flex;align-items:center;justif
 
 
 <section id="review" class="view"><button class="back" onclick="showView('home')">← ফিরে যান</button><h2>রেটিং ও রিভিউ</h2><div class="formcard"><label>আপনার নাম (ঐচ্ছিক)</label><input id="reviewName" placeholder="নাম"><label>রেটিং দিন</label><div class="stars" id="starPicker"><button type="button" onclick="setStars(1)">★</button><button type="button" onclick="setStars(2)">★</button><button type="button" onclick="setStars(3)">★</button><button type="button" onclick="setStars(4)">★</button><button type="button" onclick="setStars(5)">★</button></div><label>মতামত</label><textarea id="reviewText" placeholder="আপনার অভিজ্ঞতা লিখুন"></textarea><button class="primary" onclick="saveReview()">রিভিউ জমা দিন</button></div><div id="reviewList"></div></section>
+<section id="report" class="view">
+<button class="back" onclick="showView('home')">← ফিরে যান</button><h2>অভিযোগ ও রিপোর্ট</h2>
+<div class="formcard"><p class="hint">বুকিং বা সেবা নিয়ে সমস্যা হলে এখানে জানান। রিপোর্টটি অ্যাডমিনের কাছে যাবে।</p>
+<label>আপনার নাম (ঐচ্ছিক)</label><input id="reportName" placeholder="আপনার নাম">
+<label>মোবাইল নম্বর (ঐচ্ছিক)</label><input id="reportPhone" inputmode="tel" placeholder="01XXXXXXXXX">
+<label>বুকিং আইডি (ঐচ্ছিক)</label><input id="reportBookingId" placeholder="বুকিং আইডি">
+<label>রিপোর্টের ধরন</label><select id="reportType"><option>সেবার অভিযোগ</option><option>ড্রাইভার সংক্রান্ত</option><option>বুকিং সমস্যা</option><option>পেমেন্ট সমস্যা</option><option>অন্যান্য</option></select>
+<label>বিস্তারিত লিখুন</label><textarea id="reportMessage" placeholder="সমস্যাটি বিস্তারিত লিখুন"></textarea>
+<button class="primary" onclick="sendCustomerReport()">রিপোর্ট জমা দিন</button><p id="reportResult" class="hint" role="status" aria-live="polite"></p></div></section>
 </main>
-<nav class="bottom premium-bottom"><button class="active" onclick="navTo('home',this)"><span>⌂</span>হোম</button><button onclick="navTo('history',this)"><span>▤</span>বুকিংসমূহ</button><button class="call-tab" onclick="navTo('contact',this)"><span>☎</span></button><button onclick="navTo('location',this)"><span>⌖</span>সহায়তা</button><button onclick="navTo('contact',this)"><span>♙</span>প্রোফাইল</button></nav>
+<nav class="bottom premium-bottom"><button class="active" onclick="navTo('home',this)"><span>⌂</span>হোম</button><button onclick="navTo('history',this)"><span>▤</span>বুকিংসমূহ</button><button class="call-tab" onclick="navTo('contact',this)"><span>☎</span></button><button onclick="navTo('location',this)"><span>⌖</span>সহায়তা</button><button onclick="navTo('report',this)"><span>⚑</span>রিপোর্ট</button><button onclick="navTo('contact',this)"><span>♙</span>প্রোফাইল</button></nav>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -226,6 +236,17 @@ async function driverLogin(){if(!db){$("driverLoginMessage").textContent="Supaba
 async function driverLogout(){if(db)await db.auth.signOut();$("driverBookings").innerHTML="";$("driverLoginMessage").textContent="লগআউট হয়েছে।";}
 async function renderDriver(){const box=$("driverBookings");if(!db){box.textContent="Supabase সংযোগ প্রয়োজন।";return;}const {data:{session}}=await db.auth.getSession();if(!session){box.innerHTML='<p class="muted">ড্রাইভার বুকিং দেখতে লগইন করুন।</p>';return;}const {data:app,error:ae}=await db.from("driver_applications").select("id").eq("driver_user_id",session.user.id).eq("status","approved").eq("payment_status","paid").maybeSingle();if(ae||!app){box.textContent="এই অ্যাকাউন্টে অনুমোদিত ড্রাইভার প্রবেশাধিকার নেই।";return;}const {data:bs,error}=await db.from("bookings").select("*").eq("driver_user_id",session.user.id).order("created_at",{ascending:false}).limit(200);if(error){box.textContent="বুকিং লোড হয়নি: "+error.message;return;}box.innerHTML=bs.length?bs.map(b=>'<div class="item"><b>'+esc(b.vehicle||b.vehicle_type)+' · '+esc(b.customer||b.customer_name)+'</b><p>'+esc(b.phone)+(b.customer_email?'<br>ইমেইল: '+esc(b.customer_email):'')+'<br>'+esc(b.origin||b.pickup)+' → '+esc(b.destination)+'<br>'+esc(b.date||b.travel_date)+' '+esc(b.time||b.travel_time)+'</p><span class="status">'+esc(b.status)+'</span><label>স্ট্যাটাস আপডেট</label><select onchange="setDriverStatus('+JSON.stringify(b.id)+',this.value)">'+["নতুন","নিশ্চিত","চলমান","সম্পন্ন","বাতিল"].map(x=>'<option '+(b.status===x?"selected":"")+'>'+x+'</option>').join("")+'</select></div>').join(""):'<p class="muted">আপনার নামে এখনো বুকিং বরাদ্দ হয়নি।</p>';}
 async function setDriverStatus(id,status){if(!["নতুন","নিশ্চিত","চলমান","সম্পন্ন","বাতিল"].includes(status)||!db)return;const {data:{session}}=await db.auth.getSession();if(!session)return;const {data:app,error:ae}=await db.from("driver_applications").select("id").eq("driver_user_id",session.user.id).eq("status","approved").eq("payment_status","paid").maybeSingle();if(ae||!app){alert("অনুমোদিত ড্রাইভার অ্যাক্সেস নেই।");return;}const {error}=await db.from("bookings").update({status}).eq("id",id).eq("driver_user_id",session.user.id);if(error){alert("স্ট্যাটাস আপডেট হয়নি: "+error.message);return;}renderDriver();}
+async function sendCustomerReport(){
+ const message=$("reportMessage").value.trim();
+ if(!message){alert("রিপোর্টের বিস্তারিত লিখুন।");$("reportMessage").focus();return;}
+ const payload={customer_name:$("reportName").value.trim()||null,phone:$("reportPhone").value.trim()||null,booking_id:$("reportBookingId").value.trim()||null,report_type:$("reportType").value,message,status:"new"};
+ const result=$("reportResult");result.textContent="রিপোর্ট জমা হচ্ছে…";
+ if(db){const {error}=await db.from("customer_reports").insert(payload);if(!error){result.textContent="✓ আপনার রিপোর্ট অ্যাডমিনের কাছে জমা হয়েছে।";$("reportMessage").value="";return;}console.warn("Customer report DB insert failed:",error.message);}
+ const waText=["SEBA কাস্টমার রিপোর্ট","নাম: "+(payload.customer_name||"দেওয়া হয়নি"),"মোবাইল: "+(payload.phone||"দেওয়া হয়নি"),"বুকিং আইডি: "+(payload.booking_id||"দেওয়া হয়নি"),"ধরন: "+payload.report_type,"বিস্তারিত: "+payload.message].join("\n");
+ window.open("https://wa.me/8801782962744?text="+encodeURIComponent(waText),"_blank","noopener,noreferrer");
+ result.textContent="অনলাইন রিপোর্ট সেভ না হলে WhatsApp খুলে Send চাপুন।";
+}
+
 function setStars(n){chosenStars=n;document.querySelectorAll("#starPicker button").forEach((b,i)=>b.textContent=i<n?"★":"☆");}
 async function saveReview(){const t=$("reviewText").value.trim();if(!t){alert("আপনার মতামত লিখুন");return;}const review={name:$("reviewName").value.trim()||"অতিথি",stars:chosenStars,text:t};if(db){const {error}=await db.from("reviews").insert(review);if(error){alert("রিভিউ জমা হয়নি: "+error.message);return;}}else{const a=read("shariatpur_reviews");a.unshift({...review,date:new Date().toLocaleDateString("bn-BD")});write("shariatpur_reviews",a);}$("reviewText").value="";$("reviewName").value="";setStars(5);renderReviews();alert("ধন্যবাদ! রিভিউ জমা হয়েছে।");}
 async function renderReviews(){let a=read("shariatpur_reviews");if(db){const {data,error}=await db.from("reviews").select("*").order("created_at",{ascending:false}).limit(100);if(!error)a=data||[];}$("reviewList").innerHTML=a.length?a.map(r=>'<div class="item"><b>'+esc(r.name)+' <span style="color:#d99a16">'+ "★".repeat(Number(r.stars)||0)+'</span></b><p>'+esc(r.text)+'<br><span class="muted">'+esc(r.date||(r.created_at?new Date(r.created_at).toLocaleDateString("bn-BD"):""))+'</span></p></div>').join(""):'<p class="muted">এখনো কোনো রিভিউ নেই।</p>';}
