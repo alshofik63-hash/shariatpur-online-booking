@@ -1,0 +1,11 @@
+{
+  "name":"সেবা — ড্রাইভার অ্যাপ",
+  "short_name":"সেবা ড্রাইভার",
+  "lang":"bn-BD",
+  "start_url":"./seba-driver-updated.html",
+  "scope":"./",
+  "display":"standalone",
+  "background_color":"#f3f8f6",
+  "theme_color":"#075e54",
+  "icons":[{"src":"seba-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
