@@ -1,5 +1,5 @@
-const CACHE_NAME="seba-webapp-v1";
-const APP_FILES=["./","./customer-premium.html","./seba-driver-updated.html","./seba-admin-live-location.html","./manifest.webmanifest","./seba-icon.svg"];
+const CACHE_NAME="seba-webapp-v2";
+const APP_FILES=["./","./customer-premium.html","./seba-driver-updated.html","./seba-admin-live-location.html","./manifest.webmanifest","./customer.webmanifest","./driver.webmanifest","./seba-icon.svg"];
 self.addEventListener("install",event=>{
   event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_FILES)).then(()=>self.skipWaiting()));
 });
