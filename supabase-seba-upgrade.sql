@@ -124,3 +124,18 @@ drop policy if exists "driver_locations_admin_select" on public.driver_locations
 create policy "driver_locations_admin_select"
   on public.driver_locations for select to authenticated
   using (exists (select 1 from public.admin_users a where a.user_id = auth.uid()));
+
+-- Public tracking endpoint: a random token exposes only the active coordinates.
+create or replace function public.get_driver_location(p_token text)
+returns table(latitude double precision, longitude double precision, updated_at timestamptz)
+language sql
+security definer
+set search_path = public
+as $$
+  select dl.latitude, dl.longitude, dl.updated_at
+  from public.driver_locations dl
+  where dl.tracking_token = p_token
+    and dl.is_active = true
+  limit 1;
+$$;
+grant execute on function public.get_driver_location(text) to anon, authenticated;
