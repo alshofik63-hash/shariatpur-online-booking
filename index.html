@@ -165,6 +165,8 @@ async function sendBooking(){
  const email=v('customerEmail');if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert('সঠিক ইমেইল ঠিকানা লিখুন');$('customerEmail').focus();return;}
  const booking={customer_email:email||null,vehicle:v('vehicle'),vehicle_type:v('vehicle'),customer:v('customer'),customer_name:v('customer'),phone,origin:v('origin'),pickup:v('origin'),destination:v('destination'),date:v('date'),travel_date:v('date'),time:v('time'),travel_time:v('time'),details:v('details'),fare:v('fare')?Number(v('fare')):null,status:'নতুন'};
  const id=crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)});
+ const waText=["শরীয়তপুর বুকিং — নতুন বুকিং","বুকিং আইডি: "+id,"নাম: "+booking.customer,"মোবাইল: "+booking.phone,"গাড়ি: "+booking.vehicle,"শুরু: "+booking.origin,"গন্তব্য: "+booking.destination,"তারিখ: "+booking.date,"সময়: "+booking.time,"বিস্তারিত: "+(booking.details||"নেই"),"ভাড়া: "+(booking.fare?booking.fare+" টাকা":"আলোচনা সাপেক্ষ")].join("\n");
+ const waUrl="https://wa.me/8801782962744?text="+encodeURIComponent(waText);
  const btn=$('bookingSubmit'),result=$('bookingResult');btn.disabled=true;result.textContent='বুকিং জমা হচ্ছে…';
  try{
   if(db){const {error}=await db.from('bookings').insert({...booking,id});if(error)throw new Error('অনলাইন বুকিং সেভ হয়নি: '+error.message);}
@@ -172,10 +174,10 @@ async function sendBooking(){
   let telegramSent=false,telegramError='';
   try{await sendTelegramNotification({action:'booking',bookingId:id,name:booking.customer,phone:booking.phone,vehicle:booking.vehicle,from:booking.origin,to:booking.destination,date:booking.date,time:booking.time,details:booking.details,fare:booking.fare??''});telegramSent=true;}
   catch(e){telegramError=e.message;console.error('Telegram booking notification failed:',e);}
-  result.textContent='✓ আপনার বুকিং জমা হয়েছে। বুকিং আইডি: '+id+(telegramSent?' — অ্যাডমিন মনিরকে Telegram নোটিফিকেশন পাঠানো হয়েছে।':' — Telegram নোটিফিকেশন পাঠানো যায়নি; অনুগ্রহ করে অ্যাডমিনের সঙ্গে যোগাযোগ করুন।');
+  result.innerHTML='✓ আপনার বুকিং জমা হয়েছে। বুকিং আইডি: '+esc(id)+(telegramSent?' — অ্যাডমিনকে Telegram নোটিফিকেশন পাঠানো হয়েছে।':' — Telegram নোটিফিকেশন পাঠানো যায়নি।')+'<a class="contact" target="_blank" rel="noopener noreferrer" href="'+waUrl+'">WhatsApp-এ বুকিং পাঠান</a>';
   alert('আপনার বুকিং জমা হয়েছে। বুকিং আইডি: '+id);
   showView('history');
- }catch(e){result.textContent='বুকিং জমা হয়নি: '+e.message;alert('সমস্যা: '+e.message);}
+ }catch(e){result.innerHTML='অনলাইনে বুকিং জমা হয়নি: '+esc(e.message)+'<a class="contact" target="_blank" rel="noopener noreferrer" href="'+waUrl+'">WhatsApp-এ বুকিং পাঠান</a>';alert('অনলাইনে সমস্যা হয়েছে। WhatsApp-এ বুকিং পাঠাতে পারেন।');}
  finally{btn.disabled=false;}
 }
 function renderHistory(){const a=read("shariatpur_bookings");$("historyList").innerHTML=a.length?a.map(b=>'<div class="item"><b>'+esc(b.vehicle)+' · '+esc(b.destination)+'</b><p>আইডি: '+esc(b.id)+'<br>তারিখ: '+esc(b.date)+' '+esc(b.time)+'<br>শুরু: '+esc(b.origin)+'<br>স্ট্যাটাস: <span class="status">'+esc(b.status)+'</span></p></div>').join(""):'<p class="muted">এখনো কোনো বুকিং নেই।</p>';}
