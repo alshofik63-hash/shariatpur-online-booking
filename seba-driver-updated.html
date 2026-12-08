@@ -173,7 +173,7 @@ async function renderBookings(d){
 const activeLocationWatches = new Map();
 
 function trackingUrl(token){
-  const u=new URL(location.href);
+  const u=new URL("customer-premium.html",location.href);
   u.search="";u.hash="";
   u.searchParams.set("track",token);
   return u.toString();
