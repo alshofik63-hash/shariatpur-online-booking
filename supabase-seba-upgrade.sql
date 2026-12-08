@@ -94,3 +94,33 @@ create trigger seba_driver_availability_sync
 after insert or update of driver_user_id, status or delete
 on public.bookings
 for each row execute function public.sync_seba_driver_availability();
+
+-- Live driver location table (the driver app updates this while a trip is active).
+create table if not exists public.driver_locations (
+  booking_id text primary key,
+  driver_user_id uuid not null references auth.users(id) on delete cascade,
+  latitude double precision not null,
+  longitude double precision not null,
+  tracking_token text not null unique,
+  is_active boolean not null default true,
+  updated_at timestamptz not null default now()
+);
+alter table public.driver_locations enable row level security;
+
+drop policy if exists "driver_locations_driver_select" on public.driver_locations;
+create policy "driver_locations_driver_select"
+  on public.driver_locations for select to authenticated
+  using (driver_user_id = auth.uid());
+drop policy if exists "driver_locations_driver_insert" on public.driver_locations;
+create policy "driver_locations_driver_insert"
+  on public.driver_locations for insert to authenticated
+  with check (driver_user_id = auth.uid());
+drop policy if exists "driver_locations_driver_update" on public.driver_locations;
+create policy "driver_locations_driver_update"
+  on public.driver_locations for update to authenticated
+  using (driver_user_id = auth.uid())
+  with check (driver_user_id = auth.uid());
+drop policy if exists "driver_locations_admin_select" on public.driver_locations;
+create policy "driver_locations_admin_select"
+  on public.driver_locations for select to authenticated
+  using (exists (select 1 from public.admin_users a where a.user_id = auth.uid()));
