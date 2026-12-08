@@ -267,7 +267,12 @@ async function setStatus(id,status,control){
     const stop=card?.querySelector("[data-track-stop]");
     if(stop&&!stop.classList.contains("hidden"))await stopDriverTracking(id,stop);
   }
-  renderBookings(d);
+  if(card){
+    const badge=card.querySelector(".status");
+    if(badge)badge.textContent=status;
+  }else{
+    renderBookings(d);
+  }
 }
 
 async function sendTelegram(payload){
