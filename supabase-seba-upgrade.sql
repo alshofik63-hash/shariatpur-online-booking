@@ -105,6 +105,13 @@ create table if not exists public.driver_locations (
   is_active boolean not null default true,
   updated_at timestamptz not null default now()
 );
+alter table public.driver_locations
+  add column if not exists tracking_token text,
+  add column if not exists is_active boolean not null default true,
+  add column if not exists updated_at timestamptz not null default now();
+create unique index if not exists driver_locations_tracking_token_uidx
+  on public.driver_locations(tracking_token);
+
 alter table public.driver_locations enable row level security;
 
 drop policy if exists "driver_locations_driver_select" on public.driver_locations;
