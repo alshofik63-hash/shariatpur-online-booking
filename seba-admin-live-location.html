@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#075e54">
+<title>সেবা · অ্যাডমিন লাইভ ড্রাইভার</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--p:#075e54;--bg:#f3f8f6;--ink:#17332e;--muted:#71817d;--line:#dce9e4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans Bengali",sans-serif}
+main{max-width:720px;margin:auto;padding:18px 14px 40px}header{background:var(--p);color:white;padding:22px 18px;border-radius:20px;margin-bottom:16px}
+h1{font-size:22px;margin:0 0 5px}p{line-height:1.55}.muted{color:var(--muted);font-size:13px}
+.panel,.item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0}
+input,button{width:100%;padding:13px;border-radius:11px;font:inherit;margin:6px 0}
+input{border:1px solid var(--line)}button{border:0;background:var(--p);color:white;font-weight:700}
+button.secondary{background:#e5f1ed;color:var(--p)}button:disabled{opacity:.6}
+.hidden{display:none!important}.row{display:flex;gap:8px;align-items:center}.row button{width:auto}
+.status{display:inline-block;padding:4px 9px;border-radius:20px;background:#e7f5ef;color:#08765e;font-size:12px;font-weight:700}
+.map{display:inline-block;color:var(--p);font-weight:700;margin-top:7px}
+.item p{margin:7px 0}.error{color:#a52c2c}.success{color:#08765e}
+</style>
+</head>
+<body><main>
+<header><h1>সেবা · লাইভ ড্রাইভার লোকেশন</h1><div>অনুমোদিত অ্যাডমিনের জন্য</div></header>
+<section id="login" class="panel">
+ <h2>অ্যাডমিন লগইন</h2>
+ <input id="email" type="email" autocomplete="username" placeholder="অ্যাডমিন ইমেইল">
+ <input id="password" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড">
+ <button id="loginBtn">লগইন করুন</button><p id="loginMsg" class="muted" role="status"></p>
+</section>
+<section id="dashboard" class="hidden">
+ <div class="panel row"><div style="flex:1"><b>লাইভ অবস্থান</b><div id="updated" class="muted">তথ্য লোড হচ্ছে…</div></div><button id="refreshBtn" class="secondary">রিফ্রেশ</button><button id="logoutBtn" class="secondary">লগআউট</button></div>
+ <div id="list"></div>
+</section>
+</main>
+<script>
+"use strict";
+const SUPABASE_URL="https://gnyindizcexkuuralnby.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_dpwDISoGYwfFEyADJ6dqYw_BHrtY7tV";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let poll=null,loading=false;
+async function verifyAdmin(){
+ const {data:{user}}=await db.auth.getUser();if(!user)return false;
+ const {data,error}=await db.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
+ if(error)throw error;return !!data;
+}
+async function enter(){
+ try{
+  if(!(await verifyAdmin())){await db.auth.signOut();$("dashboard").classList.add("hidden");$("login").classList.remove("hidden");$("loginMsg").textContent="এই অ্যাকাউন্ট অ্যাডমিন হিসেবে অনুমোদিত নয়।";return;}
+  $("login").classList.add("hidden");$("dashboard").classList.remove("hidden");
+  await refresh();
+  if(poll)clearInterval(poll);poll=setInterval(()=>{if(document.visibilityState==="visible")refresh()},10000);
+ }catch(e){$("loginMsg").textContent="যাচাই করা যায়নি: "+e.message;}
+}
+async function refresh(){
+ if(loading)return;loading=true;
+ try{
+  if(!(await verifyAdmin()))throw new Error("অ্যাডমিন সেশন শেষ হয়েছে। আবার লগইন করুন।");
+  const {data:locs,error}=await db.from("driver_locations").select("booking_id,driver_user_id,latitude,longitude,is_active,updated_at").eq("is_active",true).order("updated_at",{ascending:false});
+  if(error)throw error;
+  const rows=locs||[];
+  if(!rows.length){$("list").innerHTML='<div class="panel muted">এখন কোনো ড্রাইভার লাইভ লোকেশন শেয়ার করছেন না। ড্রাইভার বুকিং নিশ্চিত করে GPS অনুমতি দিলে এখানে দেখা যাবে।</div>';$("updated").textContent="সর্বশেষ পরীক্ষা: "+new Date().toLocaleTimeString("bn-BD");return;}
+  const ids=[...new Set(rows.map(x=>String(x.booking_id)))],uids=[...new Set(rows.map(x=>x.driver_user_id))];
+  const [br,dr]=await Promise.all([
+   db.from("bookings").select("id,customer,customer_name,phone,vehicle,vehicle_type,origin,pickup,destination,status").in("id",ids),
+   db.from("driver_applications").select("driver_user_id,full_name,phone,vehicle_type,availability_status").in("driver_user_id",uids)
+  ]);
+  if(br.error)throw br.error;if(dr.error)throw dr.error;
+  const bm=new Map((br.data||[]).map(x=>[String(x.id),x])),dm=new Map((dr.data||[]).map(x=>[x.driver_user_id,x]));
+  $("list").innerHTML=rows.map(l=>{
+   const b=bm.get(String(l.booking_id))||{},d=dm.get(l.driver_user_id)||{};
+   const lat=Number(l.latitude),lng=Number(l.longitude),valid=Number.isFinite(lat)&&Number.isFinite(lng);
+   const map=valid?'https://www.google.com/maps?q='+encodeURIComponent(lat+','+lng):'';
+   return '<article class="item"><b>'+esc(d.full_name||"ড্রাইভার")+' · '+esc(d.vehicle_type||b.vehicle||b.vehicle_type||"গাড়ি")+'</b><p>মোবাইল: '+esc(d.phone||b.phone||"—")+'<br>যাত্রী: '+esc(b.customer||b.customer_name||"—")+'<br>যাত্রা: '+esc(b.origin||b.pickup||"—")+' → '+esc(b.destination||"—")+'<br>বুকিং অবস্থা: '+esc(b.status||"—")+'</p><span class="status">লাইভ লোকেশন চালু</span><p class="muted">আপডেট: '+esc(new Date(l.updated_at).toLocaleString("bn-BD"))+'</p>'+(valid?'<a class="map" target="_blank" rel="noopener" href="'+map+'">Google Maps-এ দেখুন ↗</a>':'')+'</article>';
+  }).join("");
+  $("updated").textContent="সর্বশেষ রিফ্রেশ: "+new Date().toLocaleTimeString("bn-BD");
+ }catch(e){$("list").innerHTML='<div class="panel error">লোকেশন লোড হয়নি: '+esc(e.message)+'</div>'}
+ finally{loading=false}
+}
+$("loginBtn").addEventListener("click",async()=>{
+ $("loginBtn").disabled=true;$("loginMsg").textContent="লগইন হচ্ছে…";
+ try{const {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)throw error;await enter();}
+ catch(e){$("loginMsg").textContent="লগইন হয়নি: "+e.message;}
+ finally{$("loginBtn").disabled=false;}
+});
+$("refreshBtn").addEventListener("click",refresh);
+$("logoutBtn").addEventListener("click",async()=>{if(poll)clearInterval(poll);await db.auth.signOut();$("dashboard").classList.add("hidden");$("login").classList.remove("hidden");$("loginMsg").textContent="লগআউট হয়েছে।";});
+db.auth.getSession().then(({data})=>{if(data.session)enter()});
+</script></body></html>
