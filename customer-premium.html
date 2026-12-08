@@ -112,7 +112,9 @@ footer{text-align:center;color:#9aa8b1;font-size:11px;padding:20px 10px 5px}
  <section class="panel" id="trackingPanel">
   <div class="panel-head"><div class="step">৩</div><div><h3>লাইভ ট্র্যাকিং</h3><div class="sub">আপনার যাত্রার আপডেট</div></div></div>
   <div class="track-art">📍　🚘　➜</div>
-  <p class="track-copy">ড্রাইভার বুকিং গ্রহণ করার পর লাইভ লোকেশন দেখা যাবে। এই সুবিধা চালু করতে ড্রাইভার অ্যাপ, GPS প্রকাশ এবং নিরাপদ রিয়েলটাইম ডেটাবেস সংযোগ সম্পন্ন করতে হবে।</p>
+  <p class="track-copy" id="trackerMessage">ড্রাইভার বুকিং নিশ্চিত করে GPS চালু করলে এখানে লাইভ অবস্থান দেখা যাবে। ড্রাইভারের পাঠানো ট্র্যাকিং লিংক খুলুন।</p>
+  <p class="hint" id="trackerUpdated"></p>
+  <a id="trackerMapLink" class="primary hidden" target="_blank" rel="noopener">Google Maps-এ ড্রাইভার দেখুন ↗</a>
  </section>
  <footer>সেবা (SEBA) · শরীয়তপুর বুকিং<br>আপনার হাতের মুঠোয় সেবা</footer>
 </main>
@@ -187,6 +189,27 @@ $("bookingForm").addEventListener("submit",async e=>{
  finally{btn.disabled=false;btn.textContent="বুকিং নিশ্চিত করুন　→"}
 });
 renderHistory();
+
+async function showCustomerTracker(token){
+ const msg=$("trackerMessage"),updated=$("trackerUpdated"),map=$("trackerMapLink");
+ async function refresh(){
+  try{
+   const {data,error}=await db.rpc("get_driver_location",{p_token:token});
+   if(error)throw error;
+   const loc=Array.isArray(data)?data[0]:data;
+   if(!loc){msg.textContent="ড্রাইভার এখনো GPS চালু করেননি, অথবা ট্র্যাকিং বন্ধ করেছেন।";map.classList.add("hidden");return;}
+   const lat=Number(loc.latitude),lng=Number(loc.longitude);
+   if(!Number.isFinite(lat)||!Number.isFinite(lng))throw new Error("লোকেশন তথ্য সঠিক নয়");
+   msg.textContent="ড্রাইভারের সর্বশেষ অবস্থান পাওয়া গেছে।";
+   updated.textContent="সর্বশেষ আপডেট: "+new Date(loc.updated_at).toLocaleString("bn-BD");
+   map.href="https://www.google.com/maps?q="+lat+","+lng;map.classList.remove("hidden");
+  }catch(err){msg.textContent="লাইভ লোকেশন পাওয়া যায়নি: "+err.message;}
+ }
+ await refresh();
+ setInterval(refresh,10000);
+}
+const trackingToken=new URLSearchParams(location.search).get("track");
+if(trackingToken){location.hash="trackingPanel";showCustomerTracker(trackingToken);}
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
