@@ -45,9 +45,11 @@ jobs:
           mkdir -p build/${{ matrix.app }}
           cp -R mobile-build/apps/${{ matrix.app }}/. build/${{ matrix.app }}/
           cd build/${{ matrix.app }}
+          # Use the generated JSON config below; ignore the source TypeScript config.
+          rm -f capacitor.config.ts capacitor.config.js capacitor.config.mjs
           npm init -y
           npm install @capacitor/core@^7 @capacitor/android@^7
-          npm install --save-dev @capacitor/cli@^7 typescript
+          npm install --save-dev @capacitor/cli@^7
           cat > capacitor.config.json <<'EOF'
           {
             "appId": "${{ matrix.app_id }}",
