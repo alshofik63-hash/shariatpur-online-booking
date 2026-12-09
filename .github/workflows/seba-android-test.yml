@@ -26,15 +26,15 @@ jobs:
 
     steps:
       - name: Checkout source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Set up Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
@@ -45,10 +45,13 @@ jobs:
           mkdir -p build/${{ matrix.app }}
           cp -R mobile-build/apps/${{ matrix.app }}/. build/${{ matrix.app }}/
           cd build/${{ matrix.app }}
-          # Prepare a clean web root; Capacitor requires webDir to be a directory.
           rm -f capacitor.config.ts capacitor.config.js capacitor.config.mjs
           mkdir -p www
-          find . -mindepth 1 -maxdepth 1 ! -name www ! -name node_modules ! -name android -exec cp -R {} www/ \\;
+          shopt -s dotglob nullglob
+          for item in *; do
+            [[ "$item" == "www" || "$item" == "node_modules" || "$item" == "android" ]] && continue
+            cp -R "$item" www/
+          done
           npm init -y
           npm install @capacitor/core@^7 @capacitor/android@^7
           npm install --save-dev @capacitor/cli@^7
