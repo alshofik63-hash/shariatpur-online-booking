@@ -1,0 +1,25 @@
+{
+  "name": "seba-mobile-build",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SEBA Android and iOS app wrappers",
+  "scripts": {
+    "cap:sync:admin": "cap sync android --config apps/admin/capacitor.config.ts",
+    "cap:sync:customer": "cap sync android --config apps/customer/capacitor.config.ts",
+    "cap:sync:driver": "cap sync android --config apps/driver/capacitor.config.ts",
+    "cap:add:android:admin": "cap add android --config apps/admin/capacitor.config.ts",
+    "cap:add:android:customer": "cap add android --config apps/customer/capacitor.config.ts",
+    "cap:add:android:driver": "cap add android --config apps/driver/capacitor.config.ts",
+    "cap:add:ios:admin": "cap add ios --config apps/admin/capacitor.config.ts",
+    "cap:add:ios:customer": "cap add ios --config apps/customer/capacitor.config.ts",
+    "cap:add:ios:driver": "cap add ios --config apps/driver/capacitor.config.ts"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/ios": "^7.0.0"
+  }
+}
