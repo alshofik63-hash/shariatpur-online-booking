@@ -1,0 +1,75 @@
+name: Build SEBA Android test APKs
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "mobile-build/apps/**"
+      - ".github/workflows/seba-android-test.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: admin
+            app_id: bd.seba.admin
+            app_name: SEBA Admin
+          - app: customer
+            app_id: bd.seba.customer
+            app_name: Shariatpur Booking
+          - app: driver
+            app_id: bd.seba.driver
+            app_name: SEBA Driver
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Prepare isolated Capacitor project
+        shell: bash
+        run: |
+          mkdir -p build/${{ matrix.app }}
+          cp -R mobile-build/apps/${{ matrix.app }}/. build/${{ matrix.app }}/
+          cd build/${{ matrix.app }}
+          npm init -y
+          npm install @capacitor/core@^7 @capacitor/android@^7
+          npm install --save-dev @capacitor/cli@^7
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "${{ matrix.app_id }}",
+            "appName": "${{ matrix.app_name }}",
+            "webDir": ".",
+            "bundledWebRuntime": false
+          }
+          EOF
+          npx cap add android
+          npx cap sync android
+
+      - name: Build debug APK
+        shell: bash
+        run: |
+          cd build/${{ matrix.app }}/android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload test APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: seba-${{ matrix.app }}-debug-apk
+          path: build/${{ matrix.app }}/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
