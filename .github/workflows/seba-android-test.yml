@@ -47,7 +47,7 @@ jobs:
           cd build/${{ matrix.app }}
           npm init -y
           npm install @capacitor/core@^7 @capacitor/android@^7
-          npm install --save-dev @capacitor/cli@^7
+          npm install --save-dev @capacitor/cli@^7 typescript
           cat > capacitor.config.json <<'EOF'
           {
             "appId": "${{ matrix.app_id }}",
