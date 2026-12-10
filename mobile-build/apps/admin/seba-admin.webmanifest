@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "SEBA Admin",
+  "short_name": "সেবা অ্যাডমিন",
+  "description": "SEBA বুকিং পরিচালনা",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#075e54",
+  "theme_color": "#075e54",
+  "lang": "bn",
+  "icons": [
+    {
+      "src": "seba-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
