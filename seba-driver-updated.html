@@ -57,6 +57,13 @@ nav button{border:0;background:none;color:var(--muted);font:inherit;font-size:12
     <p id="driverLoginMessage" class="hint" role="status"></p>
     <p class="hint">অ্যাডমিন আবেদন অনুমোদন করলে আপনি এখানে লগইন করতে পারবেন। আবেদন না করে থাকলে নিচের “আবেদন” ট্যাবে যান।</p>
   </div>
+  <div id="passwordRecoveryBox" class="card hidden">
+    <h2>নতুন পাসওয়ার্ড সেট করুন</h2>
+    <label>নতুন পাসওয়ার্ড</label><input id="newDriverPassword" type="password" autocomplete="new-password" minlength="6" placeholder="কমপক্ষে ৬ অক্ষর">
+    <label>পাসওয়ার্ড আবার লিখুন</label><input id="confirmDriverPassword" type="password" autocomplete="new-password" minlength="6" placeholder="একই পাসওয়ার্ড লিখুন">
+    <button class="primary" id="saveDriverPasswordBtn">নতুন পাসওয়ার্ড সেভ করুন</button>
+    <p id="passwordRecoveryMessage" class="hint" role="status"></p>
+  </div>
   <div id="panel" class="hidden">
     <div class="bar"><div><b id="welcome"></b><div class="hint">আপনার নামে বরাদ্দ বুকিং</div></div>
       <div><button class="sec" id="refreshBtn">↻ রিফ্রেশ</button> <button class="sec danger" id="logoutBtn">লগআউট</button></div></div>
@@ -155,6 +162,21 @@ async function resetDriverPassword(){
     msg.textContent="পাসওয়ার্ড পরিবর্তনের লিংক আপনার ইমেইলে পাঠানো হয়েছে। ইমেইল খুলে নির্দেশনা অনুসরণ করুন।";
   }catch(e){msg.textContent="রিসেট লিংক পাঠানো যায়নি: "+e.message;}
   finally{btn.disabled=false;}
+}
+async function saveRecoveredDriverPassword(){
+ const msg=$("passwordRecoveryMessage"),p=$("newDriverPassword").value,c=$("confirmDriverPassword").value,btn=$("saveDriverPasswordBtn");
+ if(p.length<6){msg.textContent="পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন।";return;}
+ if(p!==c){msg.textContent="দুটি পাসওয়ার্ড এক নয়।";return;}
+ btn.disabled=true;msg.textContent="পাসওয়ার্ড আপডেট হচ্ছে...";
+ try{
+  const {data,error}=await db.auth.updateUser({password:p});
+  if(error)throw error;
+  $("newDriverPassword").value="";$("confirmDriverPassword").value="";
+  msg.textContent="পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে। এখন নতুন পাসওয়ার্ড দিয়ে লগইন করুন।";
+  await db.auth.signOut();
+  $("passwordRecoveryBox").classList.add("hidden");$("loginBox").classList.remove("hidden");
+ }catch(e){msg.textContent="পাসওয়ার্ড পরিবর্তন হয়নি: "+e.message;}
+ finally{btn.disabled=false;}
 }
 async function driverLogout(){if(db)await db.auth.signOut();$("driverBookings").innerHTML="";$("driverLoginMessage").textContent="লগআউট হয়েছে।";init();}
 
@@ -327,6 +349,14 @@ async function submitApplication(){
 }
 function toggleApplicant(){$("applicantFields").classList.toggle("hidden",$("applicantType").value!=="on_behalf");}
 
+$("saveDriverPasswordBtn").addEventListener("click",saveRecoveredDriverPassword);
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==="PASSWORD_RECOVERY"){
+  $("loginBox").classList.add("hidden");$("panel").classList.add("hidden");
+  $("passwordRecoveryBox").classList.remove("hidden");
+  $("passwordRecoveryMessage").textContent="নতুন পাসওয়ার্ড দিন।";
+ }
+});
 $("loginBtn").addEventListener("click",driverLogin);
 $("resetPasswordBtn").addEventListener("click",resetDriverPassword);
 $("logoutBtn").addEventListener("click",driverLogout);
