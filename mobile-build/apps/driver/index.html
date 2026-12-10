@@ -53,6 +53,7 @@ nav button{border:0;background:none;color:var(--muted);font:inherit;font-size:12
     <label>ইমেইল</label><input id="driverEmail" type="email" autocomplete="username" placeholder="আপনার ইমেইল">
     <label>পাসওয়ার্ড</label><input id="driverPassword" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড">
     <button class="primary" id="loginBtn">লগইন করুন</button>
+    <button class="sec" type="button" id="resetPasswordBtn">পাসওয়ার্ড ভুলে গেছেন? রিসেট করুন</button>
     <p id="driverLoginMessage" class="hint" role="status"></p>
     <p class="hint">অ্যাডমিন আবেদন অনুমোদন করলে আপনি এখানে লগইন করতে পারবেন। আবেদন না করে থাকলে নিচের “আবেদন” ট্যাবে যান।</p>
   </div>
@@ -142,6 +143,18 @@ async function driverLogin(){
   const d=await getApprovedDriver();
   if(!d){await db.auth.signOut();msg.textContent="এই অ্যাকাউন্ট অনুমোদিত ড্রাইভার নয়। অ্যাডমিনের অনুমোদনের জন্য অপেক্ষা করুন।";return;}
   $("driverPassword").value="";msg.textContent="";init();
+}
+async function resetDriverPassword(){
+  const msg=$("driverLoginMessage"),email=$("driverEmail").value.trim();
+  if(!db){msg.textContent="Supabase সংযোগ নেই।";return;}
+  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){msg.textContent="পাসওয়ার্ড রিসেটের জন্য আগে আপনার নিবন্ধিত ইমেইল লিখুন।";$("driverEmail").focus();return;}
+  const btn=$("resetPasswordBtn");btn.disabled=true;msg.textContent="রিসেট লিংক পাঠানো হচ্ছে...";
+  try{
+    const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+    if(error)throw error;
+    msg.textContent="পাসওয়ার্ড পরিবর্তনের লিংক আপনার ইমেইলে পাঠানো হয়েছে। ইমেইল খুলে নির্দেশনা অনুসরণ করুন।";
+  }catch(e){msg.textContent="রিসেট লিংক পাঠানো যায়নি: "+e.message;}
+  finally{btn.disabled=false;}
 }
 async function driverLogout(){if(db)await db.auth.signOut();$("driverBookings").innerHTML="";$("driverLoginMessage").textContent="লগআউট হয়েছে।";init();}
 
@@ -315,6 +328,7 @@ async function submitApplication(){
 function toggleApplicant(){$("applicantFields").classList.toggle("hidden",$("applicantType").value!=="on_behalf");}
 
 $("loginBtn").addEventListener("click",driverLogin);
+$("resetPasswordBtn").addEventListener("click",resetDriverPassword);
 $("logoutBtn").addEventListener("click",driverLogout);
 $("refreshBtn").addEventListener("click",init);
 $("driverApplyButton").addEventListener("click",submitApplication);
