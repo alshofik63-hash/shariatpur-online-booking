@@ -2,7 +2,7 @@
   "id": "./",
   "name": "SEBA Admin",
   "short_name": "সেবা অ্যাডমিন",
-  "description": "SEBA বুকিং পরিচালনা",
+  "description": "সেবা অ্যাডমিন প্যানেল",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
