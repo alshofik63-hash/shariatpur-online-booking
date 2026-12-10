@@ -150,7 +150,7 @@ async function resetDriverPassword(){
   if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){msg.textContent="পাসওয়ার্ড রিসেটের জন্য আগে আপনার নিবন্ধিত ইমেইল লিখুন।";$("driverEmail").focus();return;}
   const btn=$("resetPasswordBtn");btn.disabled=true;msg.textContent="রিসেট লিংক পাঠানো হচ্ছে...";
   try{
-    const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+    const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:"https://alshofik63-hash.github.io/shariatpur-online-booking/seba-driver-updated.html"});
     if(error)throw error;
     msg.textContent="পাসওয়ার্ড পরিবর্তনের লিংক আপনার ইমেইলে পাঠানো হয়েছে। ইমেইল খুলে নির্দেশনা অনুসরণ করুন।";
   }catch(e){msg.textContent="রিসেট লিংক পাঠানো যায়নি: "+e.message;}
