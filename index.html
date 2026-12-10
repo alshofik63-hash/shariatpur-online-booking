@@ -242,24 +242,17 @@ async function approveDriver(id){
  if(app.payment_status!=="paid"){alert("৩০০ টাকা ফি আগে বাস্তবে যাচাই করে Paid করুন।");return;}
  let driverUid=app.driver_user_id;
  if(!driverUid){
-  const entered=prompt("এই ড্রাইভারের Supabase Authentication → Users থেকে যাচাইকৃত User UID দিন। ড্রাইভারের ইমেইল/পরিচয় মিলিয়ে নিন:");
+  const entered=prompt("Supabase Authentication → Users থেকে এই ড্রাইভারের যাচাইকৃত User UID দিন। ড্রাইভারের ইমেইল ও পরিচয় মিলিয়ে নিন:");
   if(!entered)return;
   driverUid=entered.trim();
   if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(driverUid)){alert("সঠিক User UUID দিন।");return;}
-  if(!confirm("আপনি কি নিশ্চিত যে এই UID-টি "+app.full_name+" ("+app.phone+")-এর নিজস্ব Driver App লগইন অ্যাকাউন্টের?"))return;
-  const {data:linked,error:linkError}=await db.from("driver_applications").update({driver_user_id:driverUid}).eq("id",id).eq("status","pending").select("id,driver_user_id").maybeSingle();
-  if(linkError||!linked){alert("Auth অ্যাকাউন্টের সঙ্গে আবেদন যুক্ত করা যায়নি: "+(linkError?.message||"আবেদন পরিবর্তিত হয়েছে; রিফ্রেশ করুন।"));return;}
+  if(!confirm("এই UID কি "+app.full_name+" ("+app.phone+")-এর নিজের Driver App লগইন অ্যাকাউন্টের? নিশ্চিত করুন।"))return;
  }
- if(!confirm("ড্রাইভারের পরিচয় এবং ৩০০ টাকা পেমেন্ট বাস্তবে যাচাই করেছেন? নিশ্চিত করলে অনুমোদনের অনুরোধ পাঠানো হবে।"))return;
- const {data:{session}}=await db.auth.getSession();
- if(!session){alert("অ্যাডমিন সেশন শেষ হয়েছে। আবার লগইন করুন।");return;}
- try{
-  const response=await fetch(TELEGRAM_FUNCTION_URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+session.access_token},body:JSON.stringify({action:"approve-driver",driverApplicationId:id,driverUserId:driverUid,paymentVerified:true})});
-  let result={};try{result=await response.json();}catch(_){}
-  if(!response.ok||result.ok!==true)throw new Error(result.error||"সার্ভার নিরাপদ অনুমোদন গ্রহণ করেনি। Auth UID যুক্ত রাখা হয়েছে; সমস্যা ঠিক করে আবার Approve চাপুন।");
-  alert("ড্রাইভার অ্যাকাউন্টের সঙ্গে আবেদন যুক্ত এবং অনুমোদিত হয়েছে।");
-  await renderAdmin();
- }catch(e){console.error("Secure driver approval failed",e);alert("অনুমোদন সম্পন্ন হয়নি: "+e.message+"\nAuth UID সংযোগটি সেভ থাকতে পারে; আবেদনটি Pending থাকলে আবার চেষ্টা করুন।");await renderAdmin();}
+ if(!confirm("ড্রাইভারের পরিচয় ও ৩০০ টাকা পেমেন্ট যাচাই করেছেন? নিশ্চিত করলে আবেদনটি অনুমোদিত হবে।"))return;
+ const {data:updated,error:updateError}=await db.from("driver_applications").update({driver_user_id:driverUid,status:"approved",payment_status:"paid"}).eq("id",id).eq("status","pending").eq("payment_status","paid").select("id,driver_user_id,status,payment_status").maybeSingle();
+ if(updateError||!updated){alert("অনুমোদন সম্পন্ন হয়নি: "+(updateError?.message||"আবেদনটি পরিবর্তিত হয়েছে। পেজ রিফ্রেশ করে আবার দেখুন।"));return;}
+ alert("ড্রাইভার অ্যাকাউন্ট যুক্ত হয়েছে এবং আবেদন অনুমোদিত হয়েছে।");
+ await renderAdmin();
 }
 async function rejectDriver(id){if(!(await isAdmin())){alert("অ্যাডমিন অনুমতি নেই।");return;}if(!confirm("এই আবেদন বাতিল করবেন?"))return;const {error}=await db.from("driver_applications").update({status:"rejected"}).eq("id",id);if(error)alert(error.message);else renderAdmin();}
 async function driverLogin(){if(!db){$("driverLoginMessage").textContent="Supabase সংযোগ নেই।";return;}const email=$("driverEmail").value.trim(),password=$("driverPassword").value;if(!email||!password){$("driverLoginMessage").textContent="ইমেইল ও পাসওয়ার্ড দিন।";return;}$("driverLoginMessage").textContent="যাচাই হচ্ছে...";const {data,error}=await db.auth.signInWithPassword({email,password});if(error){$("driverLoginMessage").textContent="লগইন হয়নি: "+error.message;return;}const {data:app,error:ae}=await db.from("driver_applications").select("id,full_name").eq("driver_user_id",data.user.id).eq("status","approved").eq("payment_status","paid").maybeSingle();if(ae||!app){await db.auth.signOut();$("driverLoginMessage").textContent=ae?"অনুমোদন যাচাই হয়নি: "+ae.message:"এই অ্যাকাউন্ট অনুমোদিত ড্রাইভার নয়।";return;}$("driverPassword").value="";$("driverLoginMessage").textContent="স্বাগতম, "+app.full_name;await renderDriver();}
