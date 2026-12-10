@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Shariatpur Booking",
+  "short_name": "শরীয়তপুর বুকিং",
+  "description": "আপনার হাতের মুঠোয় সেবা",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#071f35",
+  "theme_color": "#071f35",
+  "lang": "bn",
+  "icons": [
+    {
+      "src": "seba-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
